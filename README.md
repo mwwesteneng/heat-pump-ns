@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Heat Pump NS – website (Next.js)
 
-## Getting Started
+Oefenproject: een marketingsite voor warmtepompen, gebouwd met **Next.js 16** (App Router, TypeScript).
+De opbouw en vormgeving zijn nagemaakt van een bestaande warmtepompsite, als test van wat er mogelijk is.
 
-First, run the development server:
+## Starten
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open daarna http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Wat zit erin
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Homepage** (`src/app/page.tsx`), opgedeeld in componenten in `src/components/`
+- **Inhoud** (teksten en afbeeldingen) op één plek: `src/content/home.ts`
+- **Contactpagina** (`/contact`) met een Server Action (`src/app/contact/actions.ts`):
+  invoercontrole op de server, honeypot tegen spam en mail via [Resend](https://resend.com)
+- **Footer** met de bedrijven uit de groep: `src/components/GroupCompanies.tsx`
 
-## Learn More
+## Contactformulier laten mailen
 
-To learn more about Next.js, take a look at the following resources:
+Kopieer `.env.example` naar `.env.local` en vul `RESEND_API_KEY` en `CONTACT_TO` in.
+Zonder die waarden worden aanvragen alleen in de terminal getoond.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Let op
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Een deel van de afbeeldingen en de hero-video wordt nog geladen van de site die als voorbeeld diende.
+Vervang die door eigen materiaal voordat de site echt live gaat.
