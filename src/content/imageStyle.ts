@@ -1,10 +1,10 @@
 export type ImageStyle = "photos" | "illustrations" | "illustrations-lime";
 
-/**
- * Welke beelden de site toont. Met "illustrations" of "illustrations-lime" worden alle foto's vervangen.
- * Lokaal (npm run dev) staat rechtsonder een schakelaar om beide te vergelijken.
- */
+/** Welke beelden de site standaard toont. */
 export const imageStyle: ImageStyle = "illustrations-lime";
+
+/** Toont bezoekers de knop Photos / Orange / Lime. Op false zien ze alleen imageStyle. */
+export const showImageSwitch: boolean = true;
 
 /** /images/naam.jpg -> /images/illustrations/naam.webp (gemaakt met scripts/illustrations.mjs) */
 export const imageFor = (photo: string, style: ImageStyle) =>

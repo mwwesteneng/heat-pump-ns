@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { ImageStyleSwitch } from "@/components/ImageStyleSwitch";
 import { SiteFooter } from "@/components/SiteFooter";
-import { imageStyle } from "@/content/imageStyle";
+import { imageStyle, showImageSwitch } from "@/content/imageStyle";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <SiteFooter />
-        {process.env.NODE_ENV !== "production" && <ImageStyleSwitch />}
+        {showImageSwitch && <ImageStyleSwitch />}
       </body>
     </html>
   );

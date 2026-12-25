@@ -21,7 +21,7 @@ Open daarna http://localhost:3000.
 
 ## Foto's of illustraties
 
-`src/content/imageStyle.ts` bepaalt of de site foto's of illustraties toont. Lokaal staat rechtsonder een schakelaar.
+`src/content/imageStyle.ts` bepaalt welke beelden de site standaard toont en of de keuzeknop rechtsonder zichtbaar is (`showImageSwitch`).
 De illustraties worden getekend door `node scripts/illustrations.mjs`.
 
 ## Contactformulier laten mailen

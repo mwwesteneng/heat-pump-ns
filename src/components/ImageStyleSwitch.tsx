@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { imageStyle, imageStyles, type ImageStyle } from "@/content/imageStyle";
 
 const KEY = "image-style";
-// Alleen lokaal zichtbaar: wisselt tussen foto's en illustraties om ze te vergelijken.
+// Knop waarmee bezoekers wisselen tussen foto's en illustraties. De keuze wordt in de browser onthouden.
 export function ImageStyleSwitch() {
   const [style, setStyle] = useState<ImageStyle>(imageStyle);
 
