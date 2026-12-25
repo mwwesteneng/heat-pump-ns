@@ -1,14 +1,14 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import type { Product } from "@/content/home";
 import { Arrow } from "./Icons";
+import { SiteImage } from "./SiteImage";
 
 export function ProductCard({ product: p, detail = false }: { product: Product; detail?: boolean }) {
   // Op de productpagina zelf verwijst de hoofdknop naar contact, elders naar de productpagina.
   const href = p.key === "battery" ? "/products/battery" : `/products/heatpumps#${p.key}`;
   const media = (
     <div className={p.photo ? "media photo" : "media"}>
-      <img src={p.img} alt={p.label} />
+      <SiteImage src={p.img} alt={p.label} />
     </div>
   );
 

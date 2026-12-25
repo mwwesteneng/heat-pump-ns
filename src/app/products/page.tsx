@@ -1,8 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { productPages } from "@/content/navigation";
+import { SiteImage } from "@/components/SiteImage";
 
 export const metadata: Metadata = {
   title: "Products | Heat Pump NS",
@@ -19,7 +19,7 @@ export default function ProductsPage() {
         <div className="sol">
           {productPages.map((p) => (
             <Link key={p.href} href={p.href}>
-              <img src={p.img} alt="" />
+              <SiteImage src={p.img} alt="" />
               {p.soon && <span className="soon">Coming soon</span>}
               <h2>{p.title}</h2>
               <p>{p.text}</p>

@@ -19,6 +19,11 @@ Open daarna http://localhost:3000.
   invoercontrole op de server, honeypot tegen spam en mail via [Resend](https://resend.com)
 - **Footer** met de bedrijven uit de groep: `src/components/GroupCompanies.tsx`
 
+## Foto's of illustraties
+
+`src/content/imageStyle.ts` bepaalt of de site foto's of illustraties toont. Lokaal staat rechtsonder een schakelaar.
+De illustraties worden getekend door `node scripts/illustrations.mjs`.
+
 ## Contactformulier laten mailen
 
 Kopieer `.env.example` naar `.env.local` en vul `RESEND_API_KEY` en `CONTACT_TO` in.

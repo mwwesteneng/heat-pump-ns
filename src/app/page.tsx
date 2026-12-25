@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { Footnotes } from "@/components/Footnotes";
 import { HeroVideo } from "@/components/HeroVideo";
@@ -9,6 +8,7 @@ import {
   ecoImage, ecosystem, grantImage, hero, news, products, promoImage,
   services, solutions,
 } from "@/content/home";
+import { SiteImage } from "@/components/SiteImage";
 
 export default function Home() {
   return (
@@ -16,7 +16,7 @@ export default function Home() {
       <SiteHeader />
 
       <header className="hero">
-        <img className="poster" src={hero.poster} alt="" />
+        <SiteImage className="poster" src={hero.poster} alt="" />
         {hero.video && <HeroVideo />}
         <div className="hero-inner wrap">
           <h1>The future<br />is electric</h1>
@@ -41,7 +41,7 @@ export default function Home() {
             </p>
             <Link className="btn btn-cta" href="/contact">Request a free quote</Link>
           </div>
-          <div className="img"><img src={grantImage} alt="Row of terraced houses" /></div>
+          <div className="img"><SiteImage src={grantImage} alt="Row of terraced houses" /></div>
         </div>
       </section>
 
@@ -62,7 +62,7 @@ export default function Home() {
 
       <section className="promo wrap">
         <div className="card">
-          <img src={promoImage} alt="Home battery with inverter" />
+          <SiteImage src={promoImage} alt="Home battery with inverter" />
           <div className="txt">
             <h2>Home batteries are on the way.</h2>
             <p>
@@ -78,7 +78,7 @@ export default function Home() {
         <div className="sol">
           {solutions.map((s) => (
             <a key={s.title} href="#">
-              <img src={s.img} alt="" />
+              <SiteImage src={s.img} alt="" />
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </a>
@@ -119,7 +119,7 @@ export default function Home() {
               </details>
             ))}
           </div>
-          <img src={ecoImage} alt="Aerial view of a residential neighbourhood" />
+          <SiteImage src={ecoImage} alt="Aerial view of a residential neighbourhood" />
         </div>
       </section>
 
@@ -131,7 +131,7 @@ export default function Home() {
         <div className="news">
           {news.map((n) => (
             <a key={n.title} href={n.href ?? "#"}>
-              <img src={n.img} alt="" />
+              <SiteImage src={n.img} alt="" />
               <div className="meta"><span>{n.date}</span>/<span>{n.min}</span>/<span>{n.cat}</span></div>
               <h3>{n.title}</h3>
             </a>

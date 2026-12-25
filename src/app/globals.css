@@ -298,3 +298,9 @@ footer .logo-mark svg{width:38px;height:38px}
   footer .top>div:first-child{grid-column:1/-1}
   .group ul{grid-template-columns:minmax(0,1fr)}
   }
+
+/* foto's of illustraties (alleen lokaal staan alle versies in de pagina) */
+[data-images=photos] .img-style:not(.img-photos),[data-images=illustrations] .img-style:not(.img-illustrations),[data-images=illustrations-lime] .img-style:not(.img-illustrations-lime){display:none!important}
+.style-switch{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;gap:.25rem;background:var(--black);border-radius:999px;padding:.3rem;box-shadow:0 8px 30px rgba(8,20,18,.35)}
+.style-switch button{border:0;background:none;color:#fff;font:600 .8125rem/1 inherit;font-family:inherit;padding:.7rem 1rem;border-radius:999px;cursor:pointer}
+.style-switch button[aria-pressed=true]{background:var(--neon);color:var(--black)}

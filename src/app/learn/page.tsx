@@ -1,8 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Chevron } from "@/components/Icons";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteImage } from "@/components/SiteImage";
 
 export const metadata: Metadata = {
   title: "Learn about heat pumps | Heat Pump NS",
@@ -39,7 +39,7 @@ export default function LearnPage() {
         <p className="lead">How they work, which types there are and what to check before you choose one.</p>
 
         <section className="learn-how">
-          <img src="/images/warmtepomp-muur.jpg" alt="Outdoor unit of a heat pump against a wall" />
+          <SiteImage src="/images/warmtepomp-muur.jpg" alt="Outdoor unit of a heat pump against a wall" />
           <div>
             <h2>How a heat pump works</h2>
             <p>A heat pump moves heat instead of burning fuel. That is how it can deliver more heat than the electricity it uses.</p>

@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { SiteHeader } from "./SiteHeader";
+import { SiteImage } from "./SiteImage";
 
 export function ComingSoon({ title, text, img }: { title: string; text: string; img: string }) {
   return (
@@ -16,7 +16,7 @@ export function ComingSoon({ title, text, img }: { title: string; text: string; 
             <Link className="btn btn-ghost" href="/products/heatpumps">View heat pumps</Link>
           </div>
         </div>
-        <img src={img} alt="" />
+        <SiteImage src={img} alt="" />
       </main>
     </>
   );
