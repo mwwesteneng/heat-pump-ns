@@ -1,13 +1,12 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { certs } from "@/content/home";
+import { productPages } from "@/content/navigation";
 import { GroupCompanies } from "./GroupCompanies";
 import { Logo } from "./Logo";
 
 const columns = [
-  { title: "About us", links: ["Our story", "News", "Customer stories", "Visit us", "Home visit"] },
-  { title: "Business", links: ["For business", "Become an installation partner", "Careers"] },
-  { title: "Help", links: ["Help centre", "Need help?", "Contact"] },
+  { title: "Products", links: productPages.map((p) => ({ title: p.title, href: p.href })) },
+  { title: "Business", links: [{ title: "For business", href: "#" }, { title: "Become an installation partner", href: "#" }] },
+  { title: "Help", links: [{ title: "Learn", href: "/learn" }, { title: "Help centre", href: "#" }, { title: "Need help?", href: "#" }, { title: "Contact", href: "/contact" }] },
 ];
 
 export function SiteFooter() {
@@ -24,7 +23,7 @@ export function SiteFooter() {
               <h4>{c.title}</h4>
               <ul>
                 {c.links.map((l) => (
-                  <li key={l}><Link href={l === "Contact" ? "/contact" : "#"}>{l}</Link></li>
+                  <li key={l.title}><Link href={l.href}>{l.title}</Link></li>
                 ))}
               </ul>
             </div>
@@ -33,13 +32,8 @@ export function SiteFooter() {
         <GroupCompanies />
         <div className="bottom">
           <div className="links">
-            <a href="#">Terms and conditions</a>
-            <a href="#">Privacy policy</a>
             <a href="#">Responsible disclosure</a>
             <a href="#">Cookie settings</a>
-          </div>
-          <div className="certs">
-            {certs.map((c) => <img key={c.alt} src={c.src} alt={c.alt} />)}
           </div>
         </div>
       </div>

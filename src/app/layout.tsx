@@ -18,8 +18,7 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: "Heat Pump NS | The future is electric",
-  description: "Practice build in Next.js. Not for publication.",
-  robots: { index: false, follow: false },
+  description: "Smart heating, powerful cooling and control over your energy.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

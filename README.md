@@ -1,7 +1,6 @@
 # Heat Pump NS – website (Next.js)
 
-Oefenproject: een marketingsite voor warmtepompen, gebouwd met **Next.js 16** (App Router, TypeScript).
-De opbouw en vormgeving zijn nagemaakt van een bestaande warmtepompsite, als test van wat er mogelijk is.
+Marketingsite voor warmtepompen, gebouwd met **Next.js 16** (App Router, TypeScript).
 
 ## Starten
 
@@ -23,9 +22,10 @@ Open daarna http://localhost:3000.
 ## Contactformulier laten mailen
 
 Kopieer `.env.example` naar `.env.local` en vul `RESEND_API_KEY` en `CONTACT_TO` in.
-Zonder die waarden worden aanvragen alleen in de terminal getoond.
+Zonder die waarden worden aanvragen lokaal alleen in de terminal getoond.
 
-## Let op
+## Live
 
-Een deel van de afbeeldingen en de hero-video wordt nog geladen van de site die als voorbeeld diende.
-Vervang die door eigen materiaal voordat de site echt live gaat.
+Vercel zet elke push naar `main` live op https://heat-pump-ns.vercel.app.
+Stel daar `RESEND_API_KEY`, `CONTACT_TO` en eventueel `CONTACT_FROM` in; zonder die waarden geeft het
+contactformulier live een foutmelding.

@@ -81,6 +81,8 @@ async function sendMail(v: ContactValues) {
   ].join("\n");
 
   if (!apiKey || !to) {
+    // Live nooit een bedankmelding tonen terwijl de aanvraag nergens aankomt.
+    if (process.env.NODE_ENV === "production") throw new Error("RESEND_API_KEY of CONTACT_TO ontbreekt");
     console.log("\n[contact] Nieuwe aanvraag (geen RESEND_API_KEY/CONTACT_TO ingesteld, dus niet gemaild):\n" + text + "\n");
     return;
   }
