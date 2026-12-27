@@ -42,6 +42,8 @@ h2{font-size:3rem}
 .nav-drop{position:absolute;top:calc(100% + 1rem);left:-1rem;min-width:14rem;list-style:none;background:#fff;color:var(--black);border-radius:var(--r-s);padding:.5rem;box-shadow:0 12px 40px rgba(8,20,18,.18)}
 .nav-drop a{display:flex;align-items:center;justify-content:space-between;padding:.7rem .85rem;border-radius:.6rem}
 .nav-drop a:hover{background:var(--light)}
+.nav-drop.two:not([hidden]){display:grid;grid-template-columns:1fr 1fr;min-width:26rem}
+.nav-drop.two li:first-child{grid-column:1/-1;border-bottom:1px solid var(--border);padding-bottom:.35rem;margin-bottom:.35rem}
 .soon{display:inline-block;background:var(--neon);color:var(--black);font-size:.75rem;font-weight:600;line-height:1;border-radius:999px;padding:.35rem .65rem}
 .burger{display:none;width:44px;height:44px;place-items:center;background:none;border:0;color:inherit;cursor:pointer}
 .nav-mobile{display:none}
@@ -171,6 +173,12 @@ footer .bottom .links{display:flex;gap:1.5rem}
   .nav-mobile p{font-size:.875rem;color:var(--text2)}
   .nav-mobile .sub{border-bottom:1px solid var(--border);padding-bottom:.5rem;margin-bottom:.5rem}
   .nav-mobile li a{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0;font-size:1.125rem;font-weight:600}
+  .nav-mobile{max-height:calc(100vh - 14rem);overflow-y:auto}
+  .nav-mobile summary{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0;font-size:1.125rem;font-weight:600;cursor:pointer;list-style:none}
+  .nav-mobile summary::-webkit-details-marker{display:none}
+  .nav-mobile summary svg{width:16px;transition:.2s}
+  .nav-mobile details[open] summary svg{transform:rotate(180deg)}
+  .nav-mobile details li a{font-size:1rem;font-weight:500;padding:.6rem 0 .6rem .75rem}
   .nav-mobile .btn{width:100%;margin-top:.75rem}
   .hero h1{font-size:3.5rem}.hero p{font-size:1.15rem}.hero .btns{flex-direction:column;align-items:center}
   h2{font-size:2.25rem}
@@ -243,6 +251,24 @@ html:not([data-images=illustrations-lime],[data-images^=rus-]) .name-rus{display
 [data-images=illustrations-lime]{--logo-main:#fff; --logo-accent:#ccf822}
 [data-images=illustrations-lime] .nav:not(.solid)::before{content:"";position:absolute;inset:0 0 -3rem;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,30,28,.94),rgba(4,30,28,.82) 55%,transparent)}
 [data-images=illustrations-lime] .nav.solid{--logo-main:#062f08; --logo-accent:#5cb50c}
+
+/* gebied in het logo */
+[data-branch-pending] .logo-area{visibility:hidden}
+.logo-mark .stacked{display:flex;flex-direction:column;gap:.2rem}
+.logo-mark .stacked em{font-size:.72em;letter-spacing:-.02em;opacity:1}
+
+/* branches */
+.nav-links{white-space:nowrap}
+@media(min-width:992px) and (max-width:1199px){
+  .nav .wrap{gap:1.5rem}
+  .nav-links{gap:1.25rem;font-size:.875rem}
+  .nav .right{gap:1rem;font-size:.875rem}
+}
+.branch-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
+.branch-list a{display:flex;align-items:center;justify-content:space-between;background:var(--light);border-radius:var(--r-s);padding:1.5rem;font-size:1.125rem;font-weight:600;transition:.2s}
+.branch-list a:hover{background:var(--sand)}
+.branch-back{margin-top:2rem;font-weight:600}
+.branch-back a{text-decoration:underline;text-underline-offset:.25em}
 
 /* footer: bedrijvengroep */
 .group{padding:2.75rem 0;border-bottom:1px solid rgba(255,255,255,.15)}

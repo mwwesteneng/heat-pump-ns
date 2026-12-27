@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { branches } from "@/content/branches";
 import { mainLinks, productPages } from "@/content/navigation";
 import { Branded } from "./Branded";
 import { Chevron } from "./Icons";
@@ -9,9 +10,10 @@ import { Chevron } from "./Icons";
 // Menu met uitklaplijst (desktop) en hamburgermenu (mobiel).
 // Sluit bij een klik op een link, een klik ernaast en met Escape.
 export function NavMenu() {
-  const [open, setOpen] = useState<"products" | "mobile" | null>(null);
+  const [open, setOpen] = useState<"products" | "branches" | "mobile" | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const productsButton = useRef<HTMLButtonElement>(null);
+  const branchesButton = useRef<HTMLButtonElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(null);
 
@@ -22,7 +24,8 @@ export function NavMenu() {
     }
     function onKey(e: KeyboardEvent) {
       if (e.key !== "Escape") return;
-      (open === "mobile" ? burger : productsButton).current?.focus();
+      const buttons = { mobile: burger, products: productsButton, branches: branchesButton };
+      if (open) buttons[open].current?.focus();
       setOpen(null);
     }
     document.addEventListener("pointerdown", onPointer);
@@ -38,6 +41,14 @@ export function NavMenu() {
       <Link href={p.href} onClick={close}>{p.title}{p.soon && <span className="soon">Soon</span>}</Link>
     </li>
   ));
+  const branchLinks = (
+    <>
+      <li><Link href="/branches" onClick={close}>All branches</Link></li>
+      {branches.map((b) => (
+        <li key={b.slug}><Link href={`/branches/${b.slug}`} onClick={close}>{b.name}</Link></li>
+      ))}
+    </>
+  );
   const otherLinks = mainLinks.map((l) => (
     <li key={l.href}><Link href={l.href} onClick={close}><Branded text={l.title} /></Link></li>
   ));
@@ -53,6 +64,15 @@ export function NavMenu() {
             Products <Chevron />
           </button>
           <ul id="products-menu" className="nav-drop" hidden={open !== "products"}>{productLinks}</ul>
+        </li>
+        <li>
+          <button
+            ref={branchesButton} type="button" aria-expanded={open === "branches"} aria-controls="branches-menu"
+            onClick={() => setOpen(open === "branches" ? null : "branches")}
+          >
+            Branches <Chevron />
+          </button>
+          <ul id="branches-menu" className="nav-drop two" hidden={open !== "branches"}>{branchLinks}</ul>
         </li>
         {otherLinks}
       </ul>
@@ -70,6 +90,10 @@ export function NavMenu() {
       <div id="mobile-menu" className="nav-mobile" hidden={open !== "mobile"}>
         <p>Products</p>
         <ul className="sub">{productLinks}</ul>
+        <details className="sub">
+          <summary>Branches <Chevron /></summary>
+          <ul>{branchLinks}</ul>
+        </details>
         <ul>
           {otherLinks}
           <li><Link href="/contact" onClick={close}>Contact</Link></li>

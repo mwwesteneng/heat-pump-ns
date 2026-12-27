@@ -28,6 +28,11 @@ Open daarna http://localhost:3000.
 Die stijl staat onderaan `src/app/globals.css`; teksten die meewisselen lopen via `src/components/Branded.tsx`.
 De illustraties worden getekend door `node scripts/illustrations.mjs`.
 
+## Branches
+
+`src/content/branches.ts` bevat de gebieden in het menu; elk gebied krijgt een pagina op `/branches/...`.
+Het gekozen gebied wordt in de browser onthouden en staat onder het logo. De letters daarvoor maakt `scripts/branch-logos.py`.
+
 ## Contactformulier laten mailen
 
 Kopieer `.env.example` naar `.env.local` en vul `RESEND_API_KEY` en `CONTACT_TO` in.
