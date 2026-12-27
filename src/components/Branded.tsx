@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Toont `brand` als de bezoeker "RUS Cold" of "RUS Warm" kiest en anders de gewone inhoud (geregeld in globals.css).
+// Toont `brand` als de bezoeker "RUS Blue" of "RUS Orange" kiest en anders de gewone inhoud (geregeld in globals.css).
 export function Swap({ children, brand }: { children: ReactNode; brand: ReactNode }) {
   return (
     <>

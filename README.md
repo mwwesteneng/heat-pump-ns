@@ -22,8 +22,8 @@ Open daarna http://localhost:3000.
 ## Versies van de site
 
 `src/content/imageStyle.ts` bepaalt welke beelden de site standaard toont en of de keuzeknop rechtsonder zichtbaar is (`showImageSwitch`).
-- `rus-cold` (**RUS Cold**): volledige huisstijl uit het brandbook van Heat Pumps RUS, met logo, kleuren, Archivo, de streep en illustraties in navy en cyaan.
-- `rus-warm` (**RUS Warm**): dezelfde opbouw, met de kleuren en illustraties van Orange en een logo in crème en oranje. Dit wijkt af van het brandbook.
+- `rus-blue` (**RUS Blue**): volledige huisstijl uit het brandbook van Heat Pumps RUS, met logo, kleuren, Archivo, de streep en illustraties in navy en cyaan.
+- `rus-orange` (**RUS Orange**): dezelfde opbouw, met de kleuren en illustraties van Orange en een logo in crème en oranje. Dit wijkt af van het brandbook.
 
 Die stijl staat onderaan `src/app/globals.css`; teksten die meewisselen lopen via `src/components/Branded.tsx`.
 De illustraties worden getekend door `node scripts/illustrations.mjs`.

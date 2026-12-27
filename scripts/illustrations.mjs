@@ -30,8 +30,8 @@ const THEMES = {
     light: { soft: "#ccf822", softAlt: "#aedb12", glass: "#d9fb55", glassAlt: "#ecffa0", leaf: ["#b9e61c", "#86c02b", "#d6f94a", "#5da042"], grass: "#b4e01e", grassAlt: "#8fbd1a",
       floor: "#ecdcae", floorLine: "#c9b57f", pave: "#f1e5bf", paveLine: "#cdbd8c", wood: "#b9743c" },
   },
-  // RUS Cold: navy, staal en cyaan uit het brandbook.
-  "illustrations-cold": {
+  // RUS Blue: navy, staal en cyaan uit het brandbook.
+  "illustrations-blue": {
     sun: "#d3f8ff", cap: ["#00b8de", "#0095b8"],
     shade: {
       brick: "#1d3a5c", brickAlt: "#25466c", mortar: "#122a47", wall: "#1a3a5e", wallAlt: "#16324f", floor: "#2a4a6e", floorLine: "#1a3554",
