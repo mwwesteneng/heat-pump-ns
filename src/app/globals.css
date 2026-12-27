@@ -233,6 +233,17 @@ footer .logo{display:inline-block;margin-bottom:2rem}
 footer .logo-mark{color:var(--neon);font-size:1.75rem}
 footer .logo-mark svg{width:38px;height:38px}
 
+/* RUS-logo in Lime en de RUS-versies, het NW-woordmerk in Photos en Orange */
+.brand-logo{display:none;width:12.5rem;height:auto}
+footer .brand-logo{width:17rem}
+@media(max-width:991px){.nav .brand-logo{width:11rem}}
+:is([data-images=illustrations-lime],[data-images^=rus-]) .brand-logo{display:block}
+:is([data-images=illustrations-lime],[data-images^=rus-]) :is(.logo-mark,.name-nw){display:none}
+html:not([data-images=illustrations-lime],[data-images^=rus-]) .name-rus{display:none}
+[data-images=illustrations-lime]{--logo-main:#fff; --logo-accent:#ccf822}
+[data-images=illustrations-lime] .nav:not(.solid)::before{content:"";position:absolute;inset:0 0 -3rem;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,30,28,.94),rgba(4,30,28,.82) 55%,transparent)}
+[data-images=illustrations-lime] .nav.solid{--logo-main:#062f08; --logo-accent:#5cb50c}
+
 /* footer: bedrijvengroep */
 .group{padding:2.75rem 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .group h4{margin-bottom:1.5rem}
@@ -341,9 +352,7 @@ footer .logo-mark svg{width:38px;height:38px}
 [data-images^=rus-] .btn-ghost-light:hover::before{background:rgba(255,255,255,.12)}
 [data-images^=rus-] :is(a,button,summary):focus-visible{outline:3px solid var(--cta);outline-offset:3px}
 
-/* kop en footer: wit logo op navy */
-[data-images^=rus-] .brand-logo{display:block;width:12.5rem;height:auto}
-[data-images^=rus-] footer .brand-logo{width:17rem}
+/* kop en footer op donker */
 [data-images^=rus-] .nav{position:relative;background:var(--black);color:#fff;border:0}
 [data-images^=rus-] .soon{border-radius:.25rem}
 [data-images^=rus-] .style-switch{background:var(--charcoal);border:1px solid rgba(255,255,255,.2);border-radius:.6rem;box-shadow:none}
@@ -374,7 +383,6 @@ footer .logo-mark svg{width:38px;height:38px}
 [data-images^=rus-] .sol p{opacity:1}
 [data-images^=rus-] .sol a::after{background:linear-gradient(180deg,transparent 25%,color-mix(in srgb,var(--black) 88%,transparent) 72%)}
 @media(max-width:991px){
-  [data-images^=rus-] .brand-logo{width:11rem}
   [data-images^=rus-] .hero{container-type:inline-size;height:auto;max-height:none;min-height:0;display:block;padding:3rem 0 21rem;--band:18rem;--half:0rem}
   [data-images^=rus-] .hero .poster{top:auto;bottom:0;left:0;width:100%;height:var(--band);clip-path:none}
   [data-images^=rus-] .hero::before,[data-images^=rus-] .hero::after{top:auto;bottom:0;height:var(--band)}

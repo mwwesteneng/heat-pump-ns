@@ -10,8 +10,13 @@ export function Swap({ children, brand }: { children: ReactNode; brand: ReactNod
   );
 }
 
-// Tekst waarin de bedrijfsnaam meewisselt.
+// Tekst waarin de bedrijfsnaam meewisselt met het logo: RUS in Lime en de RUS-versies, NW in Photos en Orange.
 export function Branded({ text }: { text: string }) {
   if (!text.includes("Heat Pumps NW")) return text;
-  return <Swap brand={text.replaceAll("Heat Pumps NW", "Heat Pumps RUS")}>{text}</Swap>;
+  return (
+    <>
+      <span className="name-nw">{text}</span>
+      <span className="name-rus">{text.replaceAll("Heat Pumps NW", "Heat Pumps RUS")}</span>
+    </>
+  );
 }
