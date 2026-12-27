@@ -2,6 +2,8 @@
 
 export const hero = {
   poster: "/images/hero-gezin-woonkamer.jpg",
+  /** Beeld in de RUS-versies: de warmtepomp naast de streep. */
+  brandPoster: "/images/warmtepomp-muur.jpg",
   // Leeg ("") = geen achtergrondvideo, alleen de foto.
   video: "",
 };
@@ -53,17 +55,18 @@ export const products: Product[] = [
 ];
 
 export const services = [
-  { title: "Green energy, dynamic prices", name: "Heat Pump NS Energy", cta: "Discover Energy" },
+  { title: "Green energy, dynamic prices", name: "Heat Pumps NW Energy", cta: "Discover Energy" },
   { title: "The smartest software for energy optimisation", name: "EnergyOS", cta: "Discover EnergyOS" },
-  { title: "Full control with the Heat Pump NS app", name: "Heat Pump NS app", cta: "Discover our app" },
-  { title: "Extra peace of mind with Care", name: "Heat Pump NS Care", cta: "Discover Care" },
+  { title: "Full control with the Heat Pumps NW app", name: "Heat Pumps NW app", cta: "Discover our app" },
+  { title: "Extra peace of mind with Care", name: "Heat Pumps NW Care", cta: "Discover Care" },
 ];
 
-export const ecosystem = [
-  { title: "Start with Hybrid", text: "The Hybrid heats your home together with your gas boiler. You use less energy and your monthly bill goes down. Because this heat pump sits outside, it is the ideal first step towards a sustainable home." },
+// brandText: het brandbook staat geen besparing toe die niet per woning is berekend.
+export const ecosystem: { title: string; text: string; brandText?: string }[] = [
+  { title: "Start with Hybrid", text: "The Hybrid heats your home together with your gas boiler. You use less energy and your monthly bill goes down. Because this heat pump sits outside, it is the ideal first step towards a sustainable home.", brandText: "The Hybrid heats your home together with your gas boiler, so you use less gas. What that means for your bill depends on your home. We work it out before you decide." },
   { title: "Ready to go gas-free", text: "The All-Electric replaces your gas boiler, so your home is heated fully electrically. The system draws heat from the outside air and stores it indoors, so you always have enough hot water." },
   { title: "Need cooling?", text: "Chill works together with our heat pumps, giving you one smart system to cool and heat powerfully and sustainably. Cool any room quickly and efficiently through your existing pipework." },
-  { title: "Store your energy for later", text: "With HomeBattery you store self-generated power and cheap grid power, so you can use it whenever you need it. EnergyOS controls your HomeBattery smartly and automatically works out what earns you the most." },
+  { title: "Store your energy for later", text: "With HomeBattery you store self-generated power and cheap grid power, so you can use it whenever you need it. EnergyOS controls your HomeBattery smartly and automatically works out what earns you the most.", brandText: "With HomeBattery you store self-generated power and grid power, so you can use it whenever you need it. Our home battery range is coming soon." },
 ];
 
 export const news = [

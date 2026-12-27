@@ -225,7 +225,7 @@ button.btn{border:0;font-family:inherit}
 /* luchtfoto in de ecosysteem-sectie */
 .eco img{border-radius:var(--r-s)}
 
-/* Heat Pump NS logo */
+/* Heat Pumps NW logo */
 .logo-mark{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.375rem;letter-spacing:-.045em;line-height:1;white-space:nowrap;color:inherit}
 .logo-mark svg{width:32px;height:32px;flex:none}
 .logo-mark em{font-style:normal;font-weight:500;opacity:.75}
@@ -300,7 +300,88 @@ footer .logo-mark svg{width:38px;height:38px}
   }
 
 /* foto's of illustraties */
-[data-images=photos] .img-style:not(.img-photos),[data-images=illustrations] .img-style:not(.img-illustrations),[data-images=illustrations-lime] .img-style:not(.img-illustrations-lime){display:none!important}
+[data-images=photos] .img-style:not(.img-photos),[data-images=illustrations] .img-style:not(.img-illustrations),[data-images=illustrations-lime] .img-style:not(.img-illustrations-lime),[data-images=rus-cold] .img-style:not(.img-rus-cold),[data-images=rus-warm] .img-style:not(.img-rus-warm){display:none!important}
 .style-switch{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;gap:.25rem;background:var(--black);border-radius:999px;padding:.3rem;box-shadow:0 8px 30px rgba(8,20,18,.35)}
 .style-switch button{border:0;background:none;color:#fff;font:600 .8125rem/1 inherit;font-family:inherit;padding:.7rem 1rem;border-radius:999px;cursor:pointer}
 .style-switch button[aria-pressed=true]{background:var(--neon);color:var(--black)}
+.style-switch button{white-space:nowrap}
+@media(max-width:640px){
+  .style-switch{left:1rem;justify-content:space-between;gap:0}
+  .style-switch button{font-size:.75rem;padding:.75rem .55rem}
+}
+@media(max-width:991px){.section.wrap{padding-left:1.25rem;padding-right:1.25rem}}
+
+/* ------------------------------------------------------------------
+   RUS Cold: huisstijl uit het brandbook van Heat Pumps RUS
+   RUS Warm: zelfde opbouw, met de kleuren van Orange
+   ------------------------------------------------------------------ */
+[data-images^=rus-] .only-std,html:not([data-images^=rus-]) .only-brand{display:none}
+[data-images^=rus-]{--r-s:.5rem; --r-l:.75rem; --tan14:.2493; --stripe:#fff}
+[data-images=rus-cold]{
+  --black:#0b1b33; --text2:#3d4a5f; --cta:#00b8de; --cta-hover:#00a6c9; --cta-text:#0b1b33; --neon:#00b8de;
+  --sand:#e6eaee; --chill:#e6eaee; --energy:#e6eaee; --light:#e6eaee; --border:#c3cad3;
+  --charcoal:#25282d; --deep:#006c8a; --soft:#d3dae3; --logo-main:#fff; --logo-accent:#00b8de;
+}
+/* RUS Warm houdt de kleuren van Orange (:root) */
+[data-images=rus-warm]{--cta-text:#fff; --charcoal:var(--black); --deep:var(--cta); --logo-main:#ffe6bf; --logo-accent:#ff6a1a}
+[data-images^=rus-] body{font-family:var(--font-archivo),Arial,sans-serif}
+[data-images^=rus-] :is(h1,h2,h3){font-weight:800;font-style:italic;font-stretch:112.5%;letter-spacing:-.015em;text-wrap:balance}
+[data-images^=rus-] .kicker{color:var(--deep)}
+[data-images^=rus-] :is(.subsidy,.promo,.eco,.learn-how,.page,.coming,.contact) p{max-width:36rem}
+
+/* knoppen leunen 14 graden, de tekst blijft recht */
+[data-images^=rus-] .btn{position:relative;isolation:isolate;background:none;border:0;border-radius:0}
+[data-images^=rus-] .btn::before{content:"";position:absolute;inset:0 .35rem;z-index:-1;border-radius:.35rem;transform:skewX(-14deg);transition:.2s}
+[data-images^=rus-] .btn-cta{color:var(--cta-text);font-weight:700}
+[data-images^=rus-] .btn-cta::before{background:var(--cta)}
+[data-images^=rus-] .btn-cta:hover::before{background:var(--cta-hover)}
+[data-images^=rus-] .btn-ghost::before{border:1.5px solid currentColor}
+[data-images^=rus-] .btn-ghost:hover::before{background:color-mix(in srgb,var(--cta) 16%,transparent)}
+[data-images^=rus-] .btn-ghost-light::before{border:1.5px solid rgba(255,255,255,.6)}
+[data-images^=rus-] .btn-ghost-light:hover::before{background:rgba(255,255,255,.12)}
+[data-images^=rus-] :is(a,button,summary):focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+
+/* kop en footer: wit logo op navy */
+[data-images^=rus-] .brand-logo{display:block;width:11rem;height:auto}
+[data-images^=rus-] footer .brand-logo{width:15rem}
+[data-images^=rus-] .nav{position:relative;background:var(--black);color:#fff;border:0}
+[data-images^=rus-] .soon{border-radius:.25rem}
+[data-images^=rus-] .style-switch{background:var(--charcoal);border:1px solid rgba(255,255,255,.2);border-radius:.6rem;box-shadow:none}
+[data-images^=rus-] .style-switch button{border-radius:.4rem}
+
+/* hero: navy, foto en de streep (één keer per pagina, van rand tot rand) */
+[data-images^=rus-] .hero{container-type:size;background:var(--black);height:46rem;max-height:calc(100vh - 8rem);min-height:36rem;text-align:left;--photo:54%;--half:calc(100cqh * var(--tan14) / 2)}
+[data-images^=rus-] .hero .poster{left:var(--photo);right:0;width:calc(100% - var(--photo));clip-path:polygon(calc(100cqh * var(--tan14)) 0,100% 0,100% 100%,0 100%)}
+[data-images^=rus-] .hero::before,[data-images^=rus-] .hero::after{content:"";position:absolute;top:0;bottom:0;z-index:1;transform:skewX(-14deg)}
+[data-images^=rus-] .hero::before{width:6rem;left:calc(var(--photo) + var(--half) - 8.8rem);background:var(--cta)}
+[data-images^=rus-] .hero::after{inset:0 auto 0 auto;width:1.4rem;left:calc(var(--photo) + var(--half) - 2.1rem);background:var(--stripe)}
+[data-images^=rus-] .hero-inner{width:100%;padding-bottom:0}
+[data-images^=rus-] .hero h1{font-size:clamp(3rem,5.6vw,5.5rem);line-height:1;letter-spacing:-.02em;max-width:36vw}
+[data-images^=rus-] .hero p{font-size:1.1875rem;max-width:min(27rem,33vw);opacity:1}
+[data-images^=rus-] .hero .btns{flex-direction:column;align-items:flex-start}
+[data-images^=rus-] .subsidy{margin-top:5rem}
+[data-images^=rus-] .section.wrap{padding-left:2rem;padding-right:2rem}
+
+/* Cold: navy vlakken wisselen af met staal */
+[data-images=rus-cold] :is(.promo .card,.prod.alle,.learn-cta){background:var(--black);color:#fff}
+[data-images=rus-cold] .prod.battery{background:var(--charcoal);color:#fff}
+[data-images=rus-cold] :is(.promo .card,.prod.alle,.prod.battery) :is(p,.sub,small){color:var(--soft)}
+[data-images^=rus-] .prod .label{font-size:1.125rem;font-weight:700;letter-spacing:0;color:var(--deep)}
+[data-images=rus-cold] :is(.prod.alle,.prod.battery) .label{color:var(--cta)}
+[data-images^=rus-] .prod h3{font-size:2.875rem}
+[data-images^=rus-] .serv a:hover{background:color-mix(in srgb,var(--light),var(--black) 6%)}
+[data-images^=rus-] .news a:hover h3{color:var(--deep)}
+[data-images^=rus-] .sol p{opacity:1}
+[data-images^=rus-] .sol a::after{background:linear-gradient(180deg,transparent 25%,color-mix(in srgb,var(--black) 88%,transparent) 72%)}
+@media(max-width:991px){
+  [data-images^=rus-] .brand-logo{width:9.5rem}
+  [data-images^=rus-] .hero{container-type:inline-size;height:auto;max-height:none;min-height:0;display:block;padding:3rem 0 21rem;--band:18rem;--half:0rem}
+  [data-images^=rus-] .hero .poster{top:auto;bottom:0;left:0;width:100%;height:var(--band);clip-path:none}
+  [data-images^=rus-] .hero::before,[data-images^=rus-] .hero::after{top:auto;bottom:0;height:var(--band)}
+  [data-images^=rus-] .hero::before{width:3.5rem;left:3rem}
+  [data-images^=rus-] .hero::after{width:.8rem;left:7rem}
+  [data-images^=rus-] .hero h1{font-size:3.25rem;max-width:none}
+  [data-images^=rus-] .hero p{max-width:30rem}
+  [data-images^=rus-] .subsidy{margin-top:3rem}
+  [data-images^=rus-] .prod h3{font-size:2rem}
+}

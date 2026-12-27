@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteImage } from "@/components/SiteImage";
 
 export const metadata: Metadata = {
-  title: "Learn about heat pumps | Heat Pump NS",
+  title: "Learn about heat pumps | Heat Pumps NW",
   description: "How a heat pump works, which types there are and what to check in your home.",
 };
 

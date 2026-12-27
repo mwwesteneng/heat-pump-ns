@@ -1,5 +1,5 @@
 // Tekent de eigen illustraties van de site en bewaart ze als WebP in public/images/illustrations.
-// Gebruik: node scripts/illustrations.mjs [naam]
+// Gebruik: node scripts/illustrations.mjs [naam van de scène of map]
 // Elke scène wordt twee keer getekend: in schaduwkleuren en, binnen een schuin vlak, in zonlicht.
 import { mkdirSync } from "node:fs";
 import sharp from "sharp";
@@ -21,6 +21,7 @@ const SKY = "#53c3c4", SKY2 = "#7fd6d0", CREAM = "#fff3d6";
 let SUN = "#ffbf40", CAP = ["#ccf822", "#a9cf14"];
 
 // Kleurversies: map in public/images -> aanpassingen op de kleuren hierboven.
+// swap vervangt vaste kleuren in de scènes zelf (lijnen, lucht, sneeuw, bloemen).
 const THEMES = {
   illustrations: {},
   "illustrations-lime": {
@@ -28,6 +29,29 @@ const THEMES = {
     shade: { soft: "#86a51c", softAlt: "#6d8a17", leaf: ["#123f38", "#1a5145", "#0e3631", "#2b6d4c"], wood: "#6f4a30" },
     light: { soft: "#ccf822", softAlt: "#aedb12", glass: "#d9fb55", glassAlt: "#ecffa0", leaf: ["#b9e61c", "#86c02b", "#d6f94a", "#5da042"], grass: "#b4e01e", grassAlt: "#8fbd1a",
       floor: "#ecdcae", floorLine: "#c9b57f", pave: "#f1e5bf", paveLine: "#cdbd8c", wood: "#b9743c" },
+  },
+  // RUS Cold: navy, staal en cyaan uit het brandbook.
+  "illustrations-cold": {
+    sun: "#d3f8ff", cap: ["#00b8de", "#0095b8"],
+    shade: {
+      brick: "#1d3a5c", brickAlt: "#25466c", mortar: "#122a47", wall: "#1a3a5e", wallAlt: "#16324f", floor: "#2a4a6e", floorLine: "#1a3554",
+      pave: "#4b6b8c", paveLine: "#34536f", frame: "#9fb6cb", glass: "#17406a", glassAlt: "#205483", leaf: ["#0f2a45", "#17395a", "#0b2038", "#1e4a6b"],
+      grass: "#1b4463", grassAlt: "#143651", unit: "#b4c6d6", unitSide: "#8299b0", grille: "#10233d", ring: "#5f84a5", soft: "#007fa3", softAlt: "#006c8a",
+      soft2: "#5b7c9b", soft2Alt: "#496a89", wood: "#3a4a60", pot: "#34536f", cream: "#b9cad9", roof: "#17304f", roofLine: "#0d2038", door: "#0f4f70", metal: "#8ba3ba",
+    },
+    light: {
+      brick: "#7fa6c4", brickAlt: "#93b7d1", mortar: "#5f87a6", wall: "#d5e1ea", wallAlt: "#c4d3df", floor: "#b9cbd9", floorLine: "#8fa8bb",
+      pave: "#dbe4ec", paveLine: "#a9bbca", frame: "#ffffff", glass: "#a6ebfa", glassAlt: "#d8f7fd", leaf: ["#2ea9bf", "#1f8aa5", "#6ccfdd", "#17708f"],
+      grass: "#5fb6c4", grassAlt: "#459fb0", unit: "#ffffff", unitSide: "#dfe7ee", grille: "#25282d", ring: "#7f95aa", soft: "#00b8de", softAlt: "#00a0c4",
+      soft2: "#e6eaee", soft2Alt: "#c9d4de", wood: "#7d8fa3", pot: "#f3f6f9", cream: "#f6f9fb", roof: "#3d5f85", roofLine: "#2a4768", door: "#00b8de", metal: "#edf2f6",
+    },
+    swap: {
+      "#0c2f33": "#0b1b33", "#53c3c4": "#9fdcee", "#7fd6d0": "#d3f1f9", "#fff3d6": "#ffffff", "#f3f5e6": "#f5f9fc", "#ffd98a": "#ffffff",
+      "#ccf822": "#00b8de", "#ff9a28": "#00b8de", "#ff8a2b": "#00b8de", "#ffd25a": "#ffffff", "#e2521c": "#006c8a", "#e8743a": "#4f739a", "#d9582a": "#5f87ab",
+      "#3f8f63": "#3f8ba6", "#2f7d63": "#2f7896", "#0f4f5a": "#0b2a4f", "#45a9b0": "#4f86b5", "#3c9896": "#5d7891", "#2b8f94": "#2a5f8a",
+      "#1d7f86": "#1b4a73", "#14585d": "#12335a", "#d8ebe4": "#dfeaf3", "#b9dcd6": "#b9cfe0", "#8ec3be": "#8fb0c8",
+      "#e9f3ea": "#eef4f9", "#c4e0da": "#c5d8e6", "#fff6e2": "#ffffff", "#a4cfc9": "#a3bfd3",
+    },
   },
 };
 
@@ -289,11 +313,13 @@ const scenes = {
 
 const only = process.argv[2];
 const jobs = [];
+const base = { shade: { ...SHADE }, light: { ...LIGHT }, sun: SUN, cap: CAP };
 for (const [dir, theme] of Object.entries(THEMES)) {
-  Object.assign(SHADE, theme.shade); Object.assign(LIGHT, theme.light); SUN = theme.sun ?? SUN; CAP = theme.cap ?? CAP;
+  Object.assign(SHADE, base.shade, theme.shade); Object.assign(LIGHT, base.light, theme.light); SUN = theme.sun ?? base.sun; CAP = theme.cap ?? base.cap;
+  const recolour = (svg) => (theme.swap ? svg.replace(/#[0-9a-f]{6}/g, (c) => theme.swap[c] ?? c) : svg);
   mkdirSync(`public/images/${dir}`, { recursive: true });
   for (const [name, { w = W, h = H, draw }] of Object.entries(scenes)) {
-    if (!only || only === name) jobs.push({ file: `public/images/${dir}/${name}.webp`, w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${draw()}</svg>` });
+    if (!only || only === name || only === dir) jobs.push({ file: `public/images/${dir}/${name}.webp`, w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${recolour(draw())}</svg>` });
   }
 }
 await Promise.all(jobs.map(async ({ file, w, h, svg }) => {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { mainLinks, productPages } from "@/content/navigation";
+import { Branded } from "./Branded";
 import { Chevron } from "./Icons";
 
 // Menu met uitklaplijst (desktop) en hamburgermenu (mobiel).
@@ -38,7 +39,7 @@ export function NavMenu() {
     </li>
   ));
   const otherLinks = mainLinks.map((l) => (
-    <li key={l.href}><Link href={l.href} onClick={close}>{l.title}</Link></li>
+    <li key={l.href}><Link href={l.href} onClick={close}><Branded text={l.title} /></Link></li>
   ));
 
   return (

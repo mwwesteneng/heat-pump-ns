@@ -5,7 +5,7 @@ import { productPages } from "@/content/navigation";
 import { SiteImage } from "@/components/SiteImage";
 
 export const metadata: Metadata = {
-  title: "Products | Heat Pump NS",
+  title: "Products | Heat Pumps NW",
   description: "Heat pumps, solar and battery storage for your home.",
 };
 

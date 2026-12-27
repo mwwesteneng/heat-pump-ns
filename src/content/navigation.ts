@@ -6,6 +6,6 @@ export const productPages = [
 ];
 
 export const mainLinks = [
-  { title: "Why Heat Pump NS", href: "/#why" },
+  { title: "Why Heat Pumps NW", href: "/#why" },
   { title: "Learn", href: "/learn" },
 ];

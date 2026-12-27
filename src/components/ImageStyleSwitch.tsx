@@ -1,29 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { imageStyle, imageStyles, type ImageStyle } from "@/content/imageStyle";
+import { imageStyle, imageStyleKey, imageStyles, type ImageStyle } from "@/content/imageStyle";
 
-const KEY = "image-style";
-// Knop waarmee bezoekers wisselen tussen foto's en illustraties. De keuze wordt in de browser onthouden.
+// Knop waarmee bezoekers wisselen tussen de versies van de site. De keuze wordt in de browser onthouden.
 export function ImageStyleSwitch() {
   const [style, setStyle] = useState<ImageStyle>(imageStyle);
 
   useEffect(() => {
-    const saved = imageStyles.find((o) => o.value === localStorage.getItem(KEY));
+    const saved = imageStyles.find((o) => o.value === localStorage.getItem(imageStyleKey));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- eenmalig na mount, bewust
     if (saved) setStyle(saved.value);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.dataset.images = style;
-  }, [style]);
+  function choose(value: ImageStyle) {
+    localStorage.setItem(imageStyleKey, value);
+    document.documentElement.setAttribute("data-images", value);
+    setStyle(value);
+  }
 
   return (
-    <div className="style-switch" role="group" aria-label="Image style">
+    <div className="style-switch" role="group" aria-label="Site style">
       {imageStyles.map((o) => (
         <button
           key={o.value} type="button" aria-pressed={style === o.value}
-          onClick={() => { localStorage.setItem(KEY, o.value); setStyle(o.value); }}
+          onClick={() => choose(o.value)}
         >
           {o.label}
         </button>

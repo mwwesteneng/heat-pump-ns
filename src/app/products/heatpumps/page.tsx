@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { products } from "@/content/home";
 
 export const metadata: Metadata = {
-  title: "Heat pumps | Heat Pump NS",
+  title: "Heat pumps | Heat Pumps NW",
   description: "Compare our hybrid and fully electric heat pumps, and cooling for your home.",
 };
 

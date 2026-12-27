@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Branded, Swap } from "@/components/Branded";
 import { Footnotes } from "@/components/Footnotes";
 import { HeroVideo } from "@/components/HeroVideo";
 import { Arrow, Chevron } from "@/components/Icons";
@@ -16,11 +17,15 @@ export default function Home() {
       <SiteHeader />
 
       <header className="hero">
-        <SiteImage className="poster" src={hero.poster} alt="" />
+        <SiteImage className="poster" src={hero.poster} brandSrc={hero.brandPoster} alt="" />
         {hero.video && <HeroVideo />}
         <div className="hero-inner wrap">
-          <h1>The future<br />is electric</h1>
-          <p>Smart heating, powerful cooling and control over your energy</p>
+          <h1><Swap brand="Heat pumps, done properly.">The future<br />is electric</Swap></h1>
+          <p>
+            <Swap brand="A warm home, planned and fitted with care. Eligible homes in England and Wales get £7,500 off through the Boiler Upgrade Scheme.">
+              Smart heating, powerful cooling and control over your energy
+            </Swap>
+          </p>
           <div className="btns">
             <Link className="btn btn-cta" href="/contact">Check your grant options</Link>
             <a className="btn btn-ghost-light" href="#oplossingen">Explore our solutions</a>
@@ -96,8 +101,8 @@ export default function Home() {
         <div className="serv">
           {services.map((s) => (
             <a key={s.name} href="#">
-              <h3>{s.title}</h3>
-              <p>{s.name}</p>
+              <h3><Branded text={s.title} /></h3>
+              <p><Branded text={s.name} /></p>
               <span className="btn btn-ghost btn-sm">{s.cta}</span>
             </a>
           ))}
@@ -109,13 +114,13 @@ export default function Home() {
           <div>
             <h2>Everything connected</h2>
             <p className="intro">
-              The Heat Pump NS ecosystem is the complete solution for home energy. Make your home more sustainable step
+              The <Branded text="Heat Pumps NW" /> ecosystem is the complete solution for home energy. Make your home more sustainable step
               by step, with every product making your system even better.
             </p>
             {ecosystem.map((e, i) => (
               <details key={e.title} className="acc" name="eco" open={i === 0}>
                 <summary><span className="num">{i + 1}</span>{e.title}<Chevron className="chev" /></summary>
-                <p>{e.text}</p>
+                <p>{e.brandText ? <Swap brand={e.brandText}>{e.text}</Swap> : e.text}</p>
               </details>
             ))}
           </div>
