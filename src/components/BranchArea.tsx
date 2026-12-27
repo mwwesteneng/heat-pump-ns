@@ -1,38 +1,29 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
-import { defaultArea } from "@/content/branches";
+import { branches } from "@/content/branches";
 import { branchLogos } from "@/content/branchLogos";
-import { branchFromPath, saveBranch, useBranch } from "./useBranch";
 
-/** Onthoudt het gekozen gebied; het overzicht /branches zet het logo terug naar North West. */
-export function BranchMemory() {
-  const pathname = usePathname();
-  useEffect(() => {
-    const branch = branchFromPath(pathname);
-    if (branch !== undefined) saveBranch(branch?.slug ?? null);
-    document.documentElement.removeAttribute("data-branch-pending");
-  }, [pathname]);
-  return null;
+/** Het gebied van de huidige branchpagina; op alle andere pagina's null. */
+function useBranch() {
+  const [, section, slug] = usePathname().split("/");
+  return section === "branches" ? (branches.find((b) => b.slug === slug) ?? null) : null;
 }
 
-/** Gebiedsnaam in het RUS-logo: lijn en tekst onder RUS (brandbook p. 10). */
-export function LogoArea() {
-  const name = useBranch()?.name ?? defaultArea;
+/** Omlijsting van het RUS-logo. Alleen op een branchpagina staat het gebied eronder (brandbook p. 10). */
+export function LogoFrame({ children }: { children: React.ReactNode }) {
+  const name = useBranch()?.name;
   return (
-    <>
-      <title>{`Heat Pumps RUS ${name}`}</title>
-      <g className="logo-area">
-        <path fill="var(--logo-accent)" d={branchLogos[name].line} />
-        <path fill="var(--logo-main)" d={branchLogos[name].text} />
-      </g>
-    </>
+    <svg className="brand-logo" viewBox={`0 0 831.5 ${name ? 256.5 : 216.8}`} role="img" aria-label={name ? `Heat Pumps RUS ${name}` : "Heat Pumps RUS"}>
+      {children}
+      {name && <path fill="var(--logo-accent)" d={branchLogos[name].line} />}
+      {name && <path fill="var(--logo-main)" d={branchLogos[name].text} />}
+    </svg>
   );
 }
 
 /** Gebiedsnaam achter het woordmerk "Heat Pumps" (Photos en Orange). */
 export function WordmarkArea() {
   const branch = useBranch();
-  return <span className={branch ? "logo-area stacked" : "logo-area"}>Heat Pumps <em>{branch?.name ?? "NW"}</em></span>;
+  return <span className={branch ? "stacked" : undefined}>Heat Pumps <em>{branch?.name ?? "NW"}</em></span>;
 }

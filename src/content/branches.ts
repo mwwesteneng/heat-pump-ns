@@ -1,4 +1,4 @@
-// Gebieden in het menu "Branches". Elk gebied heeft een eigen pagina en een eigen regel in het logo.
+// Gebieden in het menu "Branches". Elk gebied heeft een eigen pagina en een eigen regel in het logo op die pagina.
 // Nieuw gebied: voeg het hier toe en draai daarna scripts/branch-logos.py.
 export const branches = [
   { slug: "cumbria", name: "Cumbria" },
@@ -10,12 +10,9 @@ export const branches = [
   { slug: "south-yorkshire", name: "South Yorkshire" },
   { slug: "tyne-and-wear", name: "Tyne and Wear" },
   { slug: "west-midlands", name: "West Midlands" },
-  { slug: "greater-london", name: "Greater London" },
+  { slug: "luton", name: "Luton" },
   { slug: "bristol", name: "Bristol" },
   { slug: "kent", name: "Kent" },
 ] as const;
 
 export type Branch = (typeof branches)[number];
-
-/** Naam in het logo zolang er geen gebied is gekozen. */
-export const defaultArea = "North West";

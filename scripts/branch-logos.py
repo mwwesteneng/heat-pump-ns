@@ -51,7 +51,7 @@ def area(name):
 
 
 source = open("src/content/branches.ts").read()
-names = [re.search(r'defaultArea = "(.+?)"', source)[1], *re.findall(r'name: "(.+?)"', source)]
+names = re.findall(r'name: "(.+?)"', source)
 with open("src/content/branchLogos.ts", "w") as out:
     out.write("// Gemaakt met scripts/branch-logos.py. Niet met de hand aanpassen.\n")
     out.write("export const branchLogos: Record<string, { line: string; text: string }> = ")

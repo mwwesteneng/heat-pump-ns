@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { branches } from "@/content/branches";
 
 export const metadata: Metadata = {
-  title: "Branches | Heat Pumps NW",
+  title: "Branches | Heat Pumps RUS",
   description: "Choose your area in England.",
 };
 

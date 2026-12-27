@@ -22,6 +22,8 @@ Open daarna http://localhost:3000.
 ## Versies van de site
 
 `src/content/imageStyle.ts` bepaalt welke beelden de site standaard toont en of de keuzeknop rechtsonder zichtbaar is (`showImageSwitch`).
+De site toont nu alleen **Lime**; de andere versies staan uit maar zitten nog in de code:
+
 - `rus-blue` (**RUS Blue**): volledige huisstijl uit het brandbook van Heat Pumps RUS, met logo, kleuren, Archivo, de streep en illustraties in navy en cyaan.
 - `rus-orange` (**RUS Orange**): dezelfde opbouw, met de kleuren en illustraties van Orange en een logo in crème en oranje. Dit wijkt af van het brandbook.
 
@@ -31,7 +33,7 @@ De illustraties worden getekend door `node scripts/illustrations.mjs`.
 ## Branches
 
 `src/content/branches.ts` bevat de gebieden in het menu; elk gebied krijgt een pagina op `/branches/...`.
-Het gekozen gebied wordt in de browser onthouden en staat onder het logo. De letters daarvoor maakt `scripts/branch-logos.py`.
+Alleen op die pagina's staat het gebied onder het logo. De letters daarvoor maakt `scripts/branch-logos.py`.
 
 ## Contactformulier laten mailen
 

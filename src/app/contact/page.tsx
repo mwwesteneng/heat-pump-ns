@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact | Heat Pumps NW",
+  title: "Contact | Heat Pumps RUS",
 };
 
 export default function ContactPage() {

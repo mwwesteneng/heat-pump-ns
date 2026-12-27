@@ -4,7 +4,10 @@ export type ImageStyle = "photos" | "illustrations" | "illustrations-lime" | "ru
 export const imageStyle: ImageStyle = "illustrations-lime";
 
 /** Toont bezoekers de knop Photos / Orange / Lime / RUS Blue / RUS Orange. Op false zien ze alleen imageStyle. */
-export const showImageSwitch: boolean = true;
+export const showImageSwitch: boolean = false;
+
+/** Lime en de RUS-versies tonen het RUS-logo en de naam Heat Pumps RUS; Photos en Orange het NW-woordmerk. */
+export const usesRusLogo = (style: ImageStyle) => style === "illustrations-lime" || style.startsWith("rus-");
 
 /** Sleutel in localStorage waarin de keuze van de bezoeker staat. */
 export const imageStyleKey = "image-style";

@@ -17,7 +17,7 @@ async function getBranch(params: Promise<{ slug: string }>) {
 
 export async function generateMetadata({ params }: PageProps<"/branches/[slug]">): Promise<Metadata> {
   const { name } = await getBranch(params);
-  return { title: `Heat pumps in ${name} | Heat Pumps NW`, description: `Advice on heat pumps for homes in ${name}.` };
+  return { title: `Heat pumps in ${name} | Heat Pumps RUS`, description: `Advice on heat pumps for homes in ${name}.` };
 }
 
 export default async function BranchPage({ params }: PageProps<"/branches/[slug]">) {

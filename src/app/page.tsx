@@ -20,7 +20,7 @@ export default function Home() {
         <SiteImage className="poster" src={hero.poster} brandSrc={hero.brandPoster} alt="" />
         {hero.video && <HeroVideo />}
         <div className="hero-inner wrap">
-          <h1><Swap brand="Heat pumps, done properly.">The future<br />is electric</Swap></h1>
+          <h1><Swap brand="Heat pumps, done properly.">The future<br />is renewables</Swap></h1>
           <p>
             <Swap brand="A warm home, planned and fitted with care. Eligible homes in England and Wales get £7,500 off through the Boiler Upgrade Scheme.">
               Smart heating, powerful cooling and control over your energy

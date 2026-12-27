@@ -180,7 +180,7 @@ footer .bottom .links{display:flex;gap:1.5rem}
   .nav-mobile details[open] summary svg{transform:rotate(180deg)}
   .nav-mobile details li a{font-size:1rem;font-weight:500;padding:.6rem 0 .6rem .75rem}
   .nav-mobile .btn{width:100%;margin-top:.75rem}
-  .hero h1{font-size:3.5rem}.hero p{font-size:1.15rem}.hero .btns{flex-direction:column;align-items:center}
+  .hero h1{font-size:min(3.5rem,13.2vw)}.hero p{font-size:1.15rem}.hero .btns{flex-direction:column;align-items:center}
   h2{font-size:2.25rem}
   .subsidy .card,.promo .card,.prod,.eco .wrap{grid-template-columns:1fr}
   .subsidy .img{height:16rem}.subsidy .txt,.promo .txt,.prod .txt{padding:2.5rem 1.75rem}
@@ -253,7 +253,6 @@ html:not([data-images=illustrations-lime],[data-images^=rus-]) .name-rus{display
 [data-images=illustrations-lime] .nav.solid{--logo-main:#062f08; --logo-accent:#5cb50c}
 
 /* gebied in het logo */
-[data-branch-pending] .logo-area{visibility:hidden}
 .logo-mark .stacked{display:flex;flex-direction:column;gap:.2rem}
 .logo-mark .stacked em{font-size:.72em;letter-spacing:-.02em;opacity:1}
 
