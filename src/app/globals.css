@@ -378,7 +378,7 @@ html:not([data-images=illustrations-lime],[data-images^=illustrations-green],[da
 }
 
 /* foto's of illustraties */
-[data-images=photos] .img-style:not(.img-photos),[data-images=illustrations] .img-style:not(.img-illustrations),[data-images=illustrations-lime] .img-style:not(.img-illustrations-lime),[data-images=illustrations-green] .img-style:not(.img-illustrations-green),[data-images=illustrations-green-2] .img-style:not(.img-illustrations-green-2),[data-images=illustrations-green-3] .img-style:not(.img-illustrations-green-3),[data-images=illustrations-green-4] .img-style:not(.img-illustrations-green-4),[data-images=illustrations-green-5] .img-style:not(.img-illustrations-green-5),[data-images=illustrations-green-6] .img-style:not(.img-illustrations-green-6),[data-images=illustrations-green-motion] .img-style:not(.img-illustrations-green-motion),[data-images=rus-blue] .img-style:not(.img-rus-blue),[data-images=rus-orange] .img-style:not(.img-rus-orange){display:none!important}
+[data-images=photos] .img-style:not(.img-photos),[data-images=illustrations] .img-style:not(.img-illustrations),[data-images=illustrations-lime] .img-style:not(.img-illustrations-lime),[data-images=illustrations-green] .img-style:not(.img-illustrations-green),[data-images=illustrations-green-2] .img-style:not(.img-illustrations-green-2),[data-images=illustrations-green-3] .img-style:not(.img-illustrations-green-3),[data-images=illustrations-green-4] .img-style:not(.img-illustrations-green-4),[data-images=illustrations-green-5] .img-style:not(.img-illustrations-green-5),[data-images=illustrations-green-6] .img-style:not(.img-illustrations-green-6),[data-images=illustrations-green-motion] .img-style:not(.img-illustrations-green-motion),[data-images=illustrations-green-motion-2] .img-style:not(.img-illustrations-green-motion-2),[data-images=rus-blue] .img-style:not(.img-rus-blue),[data-images=rus-orange] .img-style:not(.img-rus-orange){display:none!important}
 .style-switch{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;gap:.25rem;background:var(--black);border-radius:999px;padding:.3rem;box-shadow:0 8px 30px rgba(8,20,18,.35)}
 .style-switch button{border:0;background:none;color:#fff;font:600 .8125rem/1 inherit;font-family:inherit;padding:.7rem 1rem;border-radius:999px;cursor:pointer}
 .style-switch button[aria-pressed=true]{background:var(--neon);color:var(--black)}
@@ -516,30 +516,30 @@ html:not([data-images=illustrations-lime],[data-images^=illustrations-green],[da
 [data-images=illustrations-green-5] .learn-cta .btn-ghost{border-color:rgba(255,255,255,.55)}
 [data-images=illustrations-green-5] .learn-cta .btn-ghost:hover{border-color:#fff}
 /* Green 6 en Motion: crème, perzik en donkerbruin van backedbyample.com, met het groen van het logo als contrast */
-:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]){
+:is([data-images=illustrations-green-6],[data-images^=illustrations-green-motion]){
   --black:#1e0d01; --text2:#5e4a3a; --cta:#5cb50c; --cta-hover:#6cc91a; --neon:#ff9a5c; --accent:#2c720a;
   --sand:#fcdfb4; --chill:#ffecce; --energy:#fcdfb4; --light:#ffecce; --border:#e3c79c; --cream:#fff5e3; --bar:#062f08; --bar-text:#fffcf7;
   --hero-cta:var(--cta); --hero-cta-text:#062f08; --hero-cta-hover:var(--cta-hover); --foot:#1e0d01;
 }
-:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) :is(body,.acc){background:#fff5e3}
-:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .btn-cta{color:#062f08}
-:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .hero::after{background:linear-gradient(180deg,rgba(30,13,1,.5),rgba(30,13,1,.4) 50%,rgba(30,13,1,.5))}
-:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .sol a::after{background:linear-gradient(180deg,transparent 25%,rgba(30,13,1,.86) 78%)}
-:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .learn-cta{background:#062f08;color:#fffcf7}
-:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .learn-cta p{color:#fcdfb4}
-:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .learn-cta .btn-ghost{border-color:rgba(255,252,247,.5)}
-:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .learn-cta .btn-ghost:hover{border-color:#fffcf7}
+:is([data-images=illustrations-green-6],[data-images^=illustrations-green-motion]) :is(body,.acc){background:#fff5e3}
+:is([data-images=illustrations-green-6],[data-images^=illustrations-green-motion]) .btn-cta{color:#062f08}
+:is([data-images=illustrations-green-6],[data-images^=illustrations-green-motion]) .hero::after{background:linear-gradient(180deg,rgba(30,13,1,.5),rgba(30,13,1,.4) 50%,rgba(30,13,1,.5))}
+:is([data-images=illustrations-green-6],[data-images^=illustrations-green-motion]) .sol a::after{background:linear-gradient(180deg,transparent 25%,rgba(30,13,1,.86) 78%)}
+:is([data-images=illustrations-green-6],[data-images^=illustrations-green-motion]) .learn-cta{background:#062f08;color:#fffcf7}
+:is([data-images=illustrations-green-6],[data-images^=illustrations-green-motion]) .learn-cta p{color:#fcdfb4}
+:is([data-images=illustrations-green-6],[data-images^=illustrations-green-motion]) .learn-cta .btn-ghost{border-color:rgba(255,252,247,.5)}
+:is([data-images=illustrations-green-6],[data-images^=illustrations-green-motion]) .learn-cta .btn-ghost:hover{border-color:#fffcf7}
 
-/* Motion: kleuren van Green 6, met in de opening een huis dat zich opbouwt (HeroHouse.tsx) */
-html:not([data-images=illustrations-green-motion]) .hero-house{display:none}
-[data-images=illustrations-green-motion] .hero .poster{display:none!important}
-[data-images=illustrations-green-motion] .hero::after{content:none}
-[data-images=illustrations-green-motion] .hero{flex-direction:column;justify-content:flex-start;height:auto;max-height:none;min-height:0;background:radial-gradient(ellipse at 50% 32%,#155218,#062f08 62%);padding:5.625rem 0 8rem}
-[data-images=illustrations-green-motion] .hero-inner{padding-bottom:0;margin-top:-1rem}
-[data-images=illustrations-green-motion] .hero h1{font-size:clamp(3rem,5vw,4.5rem)}
-[data-images=illustrations-green-motion] .hero h1 br{display:none}
-[data-images=illustrations-green-motion] .hero h1 .hl{color:#8ed43f}
-[data-images=illustrations-green-motion] .hero p{font-size:1.25rem;margin:1rem 0 1.75rem}
+/* Motion: kleuren van Green 6, met in de opening een animatie: 1 = HeroHouse, 2 = HeroFine (HeroMotion.tsx kiest) */
+html:not([data-images=illustrations-green-motion]) .scene-1,html:not([data-images=illustrations-green-motion-2]) .scene-2{display:none}
+[data-images^=illustrations-green-motion] .hero .poster{display:none!important}
+[data-images^=illustrations-green-motion] .hero::after{content:none}
+[data-images^=illustrations-green-motion] .hero{flex-direction:column;justify-content:flex-start;height:auto;max-height:none;min-height:0;background:radial-gradient(ellipse at 50% 32%,#155218,#062f08 62%);padding:5.625rem 0 8rem}
+[data-images^=illustrations-green-motion] .hero-inner{padding-bottom:0;margin-top:-1rem}
+[data-images^=illustrations-green-motion] .hero h1{font-size:clamp(3rem,5vw,4.5rem)}
+[data-images^=illustrations-green-motion] .hero h1 br{display:none}
+[data-images^=illustrations-green-motion] .hero h1 .hl{color:#8ed43f}
+[data-images^=illustrations-green-motion] .hero p{font-size:1.25rem;margin:1rem 0 1.75rem}
 .hero-house{position:relative;width:100%;max-width:62rem;padding:0 1rem}
 .hero-house>svg{display:block;width:100%;height:clamp(20rem,50vh,30rem);overflow:visible;font-family:inherit}
 .hh-grid path{fill:none;stroke:#fcdfb4;stroke-opacity:.07;stroke-width:1.5}
@@ -559,14 +559,39 @@ html:not([data-images=illustrations-green-motion]) .hero-house{display:none}
 @keyframes hh-drop{from{opacity:0;transform:translateY(-70px)}}
 @keyframes hh-fade{from{opacity:0}}
 @keyframes hh-spin{to{transform:rotate(-360deg)}}
+/* Motion 2: dunnere lijnen, rustigere bewegingen en stromen die blijven lopen */
+.scene-2 .hh-grid path{stroke-width:1;stroke-opacity:.12}
+.scene-2 .hh-plan{stroke-width:1.75}
+.scene-2 .hh-pipe{stroke:#ff8a47;stroke-width:3}
+.scene-2 .hh-edge{stroke-width:1.25}
+.scene-2 .hh-draw{animation-duration:1.4s;animation-timing-function:cubic-bezier(.5,0,.2,1)}
+.scene-2 :is(.hh-pop,.hh-rise,.hh-drop){animation:hh-settle 1.2s var(--at) cubic-bezier(.2,.8,.2,1) both}
+.scene-2 .hh-drop{--from:-34px}
+.hh-lead{fill:none;stroke:#fff5e3;stroke-opacity:.6;stroke-width:1.25}
+.hh-floor{fill:none;stroke:#ff8a47;stroke-opacity:.6;stroke-width:2;stroke-linejoin:round}
+.hh-wire{fill:none;stroke:#b9e86a;stroke-opacity:.75;stroke-width:2;stroke-linejoin:round}
+.hh-flow{--speed:2.2s;fill:none;stroke-width:2.5;stroke-opacity:.45;stroke-linejoin:round;stroke-dasharray:36 64;animation:hh-fade .8s var(--at) ease-out both,hh-flow var(--speed) var(--at) linear infinite}
+.hh-head{stroke-width:3;stroke-opacity:1;stroke-dasharray:12 88;stroke-dashoffset:-24;animation-name:hh-fade,hh-flow-head}
+.hh-power{stroke:#eeffb0}
+.hh-heat{stroke:#ffe9a8}
+.hh-slow .hh-flow{--speed:4s;stroke-width:2}
+.hh-breathe{animation:hh-breathe 3s 9s ease-in-out infinite alternate}
+.hh-charge{animation:hh-charge 4s var(--at) ease-in-out infinite}
+.hh-glint{opacity:0;animation:hh-glint 1.5s var(--at) ease-in-out}
+@keyframes hh-settle{from{opacity:0;transform:translateY(var(--from,18px))}}
+@keyframes hh-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes hh-flow-head{from{stroke-dashoffset:76}to{stroke-dashoffset:-24}}
+@keyframes hh-breathe{to{opacity:.55}}
+@keyframes hh-charge{0%,60%,to{opacity:1}75%,90%{opacity:.2}}
+@keyframes hh-glint{from{opacity:.5;transform:translateX(-120px)}to{opacity:.5;transform:translateX(520px)}}
 .hero-house[data-state=paused] svg *{animation-play-state:paused}
 .hh-button{position:absolute;right:1.5rem;bottom:1.5rem;z-index:3;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,245,227,.5);border-radius:50%;background:#062f08;color:#fff5e3;cursor:pointer}
 .hh-button:hover{border-color:#fff5e3}
 .hh-button svg{width:20px;height:20px}
 @media(max-width:991px){
-  [data-images=illustrations-green-motion] .hero h1{font-size:min(3.5rem,13.2vw)}
-  [data-images=illustrations-green-motion] .hero h1 br{display:inline}
-  [data-images=illustrations-green-motion] .hero-inner{margin-top:0}
+  [data-images^=illustrations-green-motion] .hero h1{font-size:min(3.5rem,13.2vw)}
+  [data-images^=illustrations-green-motion] .hero h1 br{display:inline}
+  [data-images^=illustrations-green-motion] .hero-inner{margin-top:0}
 }
 @media(max-width:640px){
   .hero-house{padding:0}

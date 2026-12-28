@@ -3,7 +3,7 @@ import { Branded, Swap } from "@/components/Branded";
 import { FlyerCard } from "@/components/FlyerCard";
 import { Footnotes } from "@/components/Footnotes";
 import { shownStyles } from "@/content/imageStyle";
-import { HeroHouse } from "@/components/HeroHouse";
+import { HeroMotion } from "@/components/HeroMotion";
 import { HeroVideo } from "@/components/HeroVideo";
 import { Arrow, Chevron } from "@/components/Icons";
 import { ProductCard } from "@/components/ProductCard";
@@ -20,9 +20,9 @@ export default function Home() {
       <SiteHeader />
 
       <header className="hero">
-        <SiteImage className="poster" src={hero.poster} brandSrc={hero.brandPoster} alt="" />
+        {shownStyles.some((s) => !s.startsWith("illustrations-green-motion")) && <SiteImage className="poster" src={hero.poster} brandSrc={hero.brandPoster} alt="" />}
         {hero.video && <HeroVideo />}
-        {shownStyles.includes("illustrations-green-motion") && <HeroHouse />}
+        {shownStyles.some((s) => s.startsWith("illustrations-green-motion")) && <HeroMotion />}
         <div className="hero-inner wrap">
           <h1><Swap brand="Heat pumps, done properly.">The future<br /> is <span className="hl">renewables</span></Swap></h1>
           <p>

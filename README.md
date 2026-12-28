@@ -21,10 +21,9 @@ Open daarna http://localhost:3000.
 
 ## Versies van de site
 
-`src/content/imageStyle.ts` bepaalt welke beelden de site standaard toont en of de keuzeknop rechtsonder zichtbaar is (`showImageSwitch`).
-De keuzeknop toont **Lime** (standaard) en zeven voorstellen met het logo overal in de originele groene kleuren:
+Elke bezoeker ziet **Motion 2** (`src/components/HeroFine.tsx`): in de opening bouwt een modern huis zich op, daarna blijven stroom en warmte lopen. De keuzeknop staat uit; met de knop aan is ook **Motion 1** (`HeroHouse.tsx`) te kiezen. De instellingen staan in `src/content/imageStyle.ts` (`imageStyle` en `showImageSwitch`).
+Uitgezet, maar nog te gebruiken door ze aan `imageStyles` toe te voegen, zijn Lime en deze versies met het logo overal in de originele groene kleuren:
 
-- `illustrations-green-motion` (**Motion**): kleuren en illustraties van Green 6, met een animatie in de opening (`src/components/HeroHouse.tsx`).
 - `illustrations-green` (**Green 1**): gebroken wit, donkergroene knoppen, zonnig geel in de illustraties.
 - `illustrations-green-2` (**Green 2**): koraal.
 - `illustrations-green-3` (**Green 3**): mint.
