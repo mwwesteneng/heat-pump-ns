@@ -20,7 +20,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           <NavMenu />
           <div className="right">
             <Link className="login" href="/contact">Contact</Link>
-            <Link className="btn btn-cta btn-sm" href="/contact">Book a consultation</Link>
+            <Link className="btn btn-cta btn-sm" href="/quote">Get a quick estimate</Link>
           </div>
         </div>
       </nav>

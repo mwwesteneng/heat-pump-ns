@@ -66,7 +66,7 @@ export default function LearnPage() {
         <section className="learn-cta">
           <h2>Wondering what suits your home?</h2>
           <div className="btns">
-            <Link className="btn btn-cta" href="/contact">Book a consultation</Link>
+            <Link className="btn btn-cta" href="/quote">Get a quick estimate</Link>
             <Link className="btn btn-ghost" href="/products/heatpumps">View heat pumps</Link>
           </div>
         </section>

@@ -4,7 +4,7 @@ import { Arrow } from "./Icons";
 import { SiteImage } from "./SiteImage";
 
 export function ProductCard({ product: p, detail = false }: { product: Product; detail?: boolean }) {
-  // Op de productpagina zelf verwijst de hoofdknop naar contact, elders naar de productpagina.
+  // Op de productpagina zelf verwijst de hoofdknop naar de rekenhulp, elders naar de productpagina.
   const href = p.key === "battery" ? "/products/battery" : `/products/heatpumps#${p.key}`;
   const media = (
     <div className={p.photo ? "media photo" : "media"}>
@@ -20,7 +20,7 @@ export function ProductCard({ product: p, detail = false }: { product: Product; 
         <h3>{p.title}</h3>
         <div className="sub">{p.sub}</div>
         <div className="btns">
-          <Link className="btn btn-cta" href={detail ? "/contact" : href}>{detail ? "Request a free quote" : p.cta}</Link>
+          <Link className="btn btn-cta" href={detail ? "/quote" : href}>{detail ? "Get a quick estimate" : p.cta}</Link>
           <Link className="btn btn-ghost" href="/contact">Build your own <Arrow /></Link>
         </div>
         <div className="specs">

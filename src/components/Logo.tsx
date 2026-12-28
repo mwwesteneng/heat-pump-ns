@@ -1,11 +1,11 @@
 import { WordmarkArea } from "./BranchArea";
 import { BrandLogo } from "./BrandLogo";
-import { imageStyle, showImageSwitch, usesRusLogo } from "@/content/imageStyle";
+import { shownStyles, usesRusLogo } from "@/content/imageStyle";
 
-// Woordmerk van Heat Pumps NW (Photos en Orange); Lime en de RUS-versies tonen BrandLogo. Neemt de tekstkleur van de omgeving over (currentColor),
+// Woordmerk van Heat Pumps NW (Photos en Orange); Lime, Green en de RUS-versies tonen BrandLogo. Neemt de tekstkleur van de omgeving over (currentColor),
 // zodat hetzelfde logo werkt op de donkere hero, de witte balk en in de footer.
 export function Logo() {
-  if (!showImageSwitch && usesRusLogo(imageStyle)) return <BrandLogo />;
+  if (shownStyles.every(usesRusLogo)) return <BrandLogo />;
   return (
     <>
       <span className="logo-mark">

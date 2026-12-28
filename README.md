@@ -22,7 +22,19 @@ Open daarna http://localhost:3000.
 ## Versies van de site
 
 `src/content/imageStyle.ts` bepaalt welke beelden de site standaard toont en of de keuzeknop rechtsonder zichtbaar is (`showImageSwitch`).
-De site toont nu alleen **Lime**; de andere versies staan uit maar zitten nog in de code:
+De keuzeknop toont **Lime** (standaard) en zeven voorstellen met het logo overal in de originele groene kleuren:
+
+- `illustrations-green-motion` (**Motion**): kleuren en illustraties van Green 6, met een animatie in de opening (`src/components/HeroHouse.tsx`).
+- `illustrations-green` (**Green 1**): gebroken wit, donkergroene knoppen, zonnig geel in de illustraties.
+- `illustrations-green-2` (**Green 2**): koraal.
+- `illustrations-green-3` (**Green 3**): mint.
+- `illustrations-green-4` (**Green 4**): hemelsblauw met donkergroene knoppen.
+- `illustrations-green-5` (**Green 5**): meer groen, met warm crème en zonnig geel.
+- `illustrations-green-6` (**Green 6**): crème, perzik, bruin, oranje en petrol naar backedbyample.com, met het logogroen als contrast.
+
+Op de opening van Motion na is de opbouw overal gelijk; alleen de kleuren verschillen.
+
+De andere versies staan uit maar zitten nog in de code:
 
 - `rus-blue` (**RUS Blue**): volledige huisstijl uit het brandbook van Heat Pumps RUS, met logo, kleuren, Archivo, de streep en illustraties in navy en cyaan.
 - `rus-orange` (**RUS Orange**): dezelfde opbouw, met de kleuren en illustraties van Orange en een logo in crème en oranje. Dit wijkt af van het brandbook.
@@ -34,6 +46,20 @@ De illustraties worden getekend door `node scripts/illustrations.mjs`.
 
 `src/content/branches.ts` bevat de gebieden in het menu; elk gebied krijgt een pagina op `/branches/...`.
 Alleen op die pagina's staat het gebied onder het logo. De letters daarvoor maakt `scripts/branch-logos.py`.
+
+## Social media
+
+De knoppen in de footer staan in `src/content/social.ts`. Vul daar de adressen van de accounts in (nu nog `#`).
+
+## Flyers
+
+Elke branchpagina heeft een downloadknop voor de flyer van dat gebied, de homepage voor de algemene (`src/components/FlyerCard.tsx`).
+`node scripts/flyers.mjs` maakt ze allemaal opnieuw uit `scripts/flyer/landlords.html`. Doe dat ook na het toevoegen van een branch.
+Vul vóór publicatie de contactgegevens bovenin `scripts/flyers.mjs` in; het woord "Draft" verdwijnt dan vanzelf.
+
+## Rekenhulp
+
+`/quote` toont de rekenhulp van Ample in een iframe (`src/app/quote/EstimateFrame.tsx`). Inhoud, kleuren en de naam in de rekenhulp beheert Ample.
 
 ## Contactformulier laten mailen
 

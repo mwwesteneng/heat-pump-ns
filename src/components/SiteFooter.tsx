@@ -2,11 +2,12 @@ import Link from "next/link";
 import { productPages } from "@/content/navigation";
 import { GroupCompanies } from "./GroupCompanies";
 import { Logo } from "./Logo";
+import { SocialLinks } from "./SocialLinks";
 
 const columns = [
   { title: "Products", links: productPages.map((p) => ({ title: p.title, href: p.href })) },
   { title: "Business", links: [{ title: "For business", href: "#" }, { title: "Become an installation partner", href: "#" }] },
-  { title: "Help", links: [{ title: "Learn", href: "/learn" }, { title: "Help centre", href: "#" }, { title: "Need help?", href: "#" }, { title: "Contact", href: "/contact" }] },
+  { title: "Help", links: [{ title: "Learn", href: "/learn" }, { title: "Contact", href: "/contact" }] },
 ];
 
 export function SiteFooter() {
@@ -16,7 +17,7 @@ export function SiteFooter() {
         <div className="top">
           <div>
             <Link className="logo" href="/"><Logo /></Link>
-            <div className="apps"><a href="#">App Store</a><a href="#">Google Play</a></div>
+            <SocialLinks />
           </div>
           {columns.map((c) => (
             <div key={c.title}>

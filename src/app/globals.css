@@ -154,8 +154,11 @@ h2{font-size:3rem}
 footer{background:var(--black);color:#fff;padding:5rem 0 3rem}
 footer .top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:4rem;border-bottom:1px solid rgba(255,255,255,.15)}
 footer .logo img{height:34px;margin-bottom:2rem}
-footer .apps{display:flex;gap:.75rem}
-footer .apps a{border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:.5rem 1rem;font-size:.8125rem;font-weight:600}
+footer .social{display:flex;gap:.6rem}
+footer .social li{margin:0}
+footer .social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:50%;transition:.2s}
+footer .social a:hover{border-color:currentColor}
+footer .social svg{width:20px;height:20px}
 footer h4{font-size:.875rem;color:#c8c8c8;font-weight:500;margin-bottom:1.25rem}
 footer ul{list-style:none}
 footer li{margin-bottom:.7rem;font-weight:500}
@@ -241,13 +244,13 @@ footer .logo{display:inline-block;margin-bottom:2rem}
 footer .logo-mark{color:var(--neon);font-size:1.75rem}
 footer .logo-mark svg{width:38px;height:38px}
 
-/* RUS-logo in Lime en de RUS-versies, het NW-woordmerk in Photos en Orange */
+/* RUS-logo in Lime, Green en de RUS-versies, het NW-woordmerk in Photos en Orange */
 .brand-logo{display:none;width:12.5rem;height:auto}
 footer .brand-logo{width:17rem}
 @media(max-width:991px){.nav .brand-logo{width:11rem}}
-:is([data-images=illustrations-lime],[data-images^=rus-]) .brand-logo{display:block}
-:is([data-images=illustrations-lime],[data-images^=rus-]) :is(.logo-mark,.name-nw){display:none}
-html:not([data-images=illustrations-lime],[data-images^=rus-]) .name-rus{display:none}
+:is([data-images=illustrations-lime],[data-images^=illustrations-green],[data-images^=rus-]) .brand-logo{display:block}
+:is([data-images=illustrations-lime],[data-images^=illustrations-green],[data-images^=rus-]) :is(.logo-mark,.name-nw){display:none}
+html:not([data-images=illustrations-lime],[data-images^=illustrations-green],[data-images^=rus-]) .name-rus{display:none}
 [data-images=illustrations-lime]{--logo-main:#fff; --logo-accent:#ccf822}
 [data-images=illustrations-lime] .nav:not(.solid)::before{content:"";position:absolute;inset:0 0 -3rem;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,30,28,.94),rgba(4,30,28,.82) 55%,transparent)}
 [data-images=illustrations-lime] .nav.solid{--logo-main:#062f08; --logo-accent:#5cb50c}
@@ -268,6 +271,23 @@ html:not([data-images=illustrations-lime],[data-images^=rus-]) .name-rus{display
 .branch-list a:hover{background:var(--sand)}
 .branch-back{margin-top:2rem;font-weight:600}
 .branch-back a{text-decoration:underline;text-underline-offset:.25em}
+
+/* flyer op een branchpagina */
+.flyer{padding-bottom:7rem}
+.eco+.flyer{padding-top:7rem;padding-bottom:0}
+.flyer .card{display:grid;grid-template-columns:17rem 1fr;gap:4rem;align-items:center;background:var(--sand);border-radius:var(--r-l);padding:3.5rem 4rem}
+.flyer .cover img{width:100%;height:auto;border-radius:.6rem;box-shadow:0 14px 36px rgba(8,20,18,.22);transition:transform .3s}
+.flyer .cover:hover img{transform:translateY(-4px)}
+.flyer h2{font-size:2.25rem;margin:.6rem 0 1rem}
+.flyer p{color:var(--text2);font-size:1.0625rem;margin-bottom:1.75rem;max-width:36rem}
+.flyer small{display:block;margin-top:.75rem;color:var(--text2)}
+@media(max-width:991px){
+  .flyer{padding-bottom:4rem}
+  .eco+.flyer{padding-top:4rem}
+  .flyer .card{grid-template-columns:minmax(0,1fr);gap:2rem;padding:2rem 1.75rem}
+  .flyer .cover{max-width:14rem}
+  .flyer .btn-cta{min-width:min(17rem,100%)}
+}
 
 /* footer: bedrijvengroep */
 .group{padding:2.75rem 0;border-bottom:1px solid rgba(255,255,255,.15)}
@@ -323,6 +343,25 @@ html:not([data-images=illustrations-lime],[data-images^=rus-]) .name-rus{display
   .learn-cta{padding:2.5rem 1.75rem}
 }
 
+/* rekenhulp van Ample; hoogte vooraf ongeveer goed, daarna stuurt de rekenhulp zelf de juiste hoogte */
+.quote{padding-bottom:5rem}
+.quote h1,.quote .lead,.quote-note{text-align:center;margin-left:auto;margin-right:auto}
+.quote .lead{margin-bottom:1rem}
+.estimate{display:block;width:100%;max-width:880px;height:1030px;margin:0 auto;border:0;overflow:hidden}
+.quote-note{max-width:42rem;margin-top:1rem;font-size:.875rem;color:var(--text2)}
+.quote-note a{text-decoration:underline;text-underline-offset:.2em}
+.estimate-cta{padding-top:3rem}
+.estimate-cta .learn-cta{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.estimate-cta h2{font-size:2.25rem;margin-bottom:.75rem}
+.estimate-cta p{color:var(--text2)}
+@media(max-width:991px){
+  .quote.wrap{padding-left:0;padding-right:0}
+  .quote h1,.quote .lead,.quote-note{padding-left:1.25rem;padding-right:1.25rem}
+  .estimate{height:1290px}
+  .estimate-cta .learn-cta{flex-direction:column;align-items:flex-start}
+  .estimate-cta .btn-cta{min-width:min(17rem,100%)}
+}
+
 /* smalle schermen: niets breder dan het scherm */
 @media(max-width:991px){
   .subsidy .card,.promo .card,.prod,.eco .wrap{grid-template-columns:minmax(0,1fr)}
@@ -333,17 +372,20 @@ html:not([data-images=illustrations-lime],[data-images^=rus-]) .name-rus{display
   .specs div{padding:0;border:0;white-space:normal}
   footer .top>div:first-child{grid-column:1/-1}
   .group ul{grid-template-columns:minmax(0,1fr)}
-  }
+  .subsidy .btn-cta,.prod .btn-cta{min-width:min(17rem,100%)}
+  .usps{padding-left:1.25rem;padding-right:1.25rem}
+  .usps svg{flex:none}
+}
 
 /* foto's of illustraties */
-[data-images=photos] .img-style:not(.img-photos),[data-images=illustrations] .img-style:not(.img-illustrations),[data-images=illustrations-lime] .img-style:not(.img-illustrations-lime),[data-images=rus-blue] .img-style:not(.img-rus-blue),[data-images=rus-orange] .img-style:not(.img-rus-orange){display:none!important}
+[data-images=photos] .img-style:not(.img-photos),[data-images=illustrations] .img-style:not(.img-illustrations),[data-images=illustrations-lime] .img-style:not(.img-illustrations-lime),[data-images=illustrations-green] .img-style:not(.img-illustrations-green),[data-images=illustrations-green-2] .img-style:not(.img-illustrations-green-2),[data-images=illustrations-green-3] .img-style:not(.img-illustrations-green-3),[data-images=illustrations-green-4] .img-style:not(.img-illustrations-green-4),[data-images=illustrations-green-5] .img-style:not(.img-illustrations-green-5),[data-images=illustrations-green-6] .img-style:not(.img-illustrations-green-6),[data-images=illustrations-green-motion] .img-style:not(.img-illustrations-green-motion),[data-images=rus-blue] .img-style:not(.img-rus-blue),[data-images=rus-orange] .img-style:not(.img-rus-orange){display:none!important}
 .style-switch{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;gap:.25rem;background:var(--black);border-radius:999px;padding:.3rem;box-shadow:0 8px 30px rgba(8,20,18,.35)}
 .style-switch button{border:0;background:none;color:#fff;font:600 .8125rem/1 inherit;font-family:inherit;padding:.7rem 1rem;border-radius:999px;cursor:pointer}
 .style-switch button[aria-pressed=true]{background:var(--neon);color:var(--black)}
 .style-switch button{white-space:nowrap}
 @media(max-width:640px){
-  .style-switch{left:1rem;justify-content:space-between;gap:0}
-  .style-switch button{font-size:.75rem;padding:.75rem .55rem}
+  .style-switch{left:1rem;flex-wrap:wrap;gap:0;border-radius:1.4rem}
+  .style-switch button{flex:1 0 25%;font-size:.75rem;padding:.6rem 0}
 }
 @media(max-width:991px){.section.wrap{padding-left:1.25rem;padding-right:1.25rem}}
 
@@ -417,4 +459,122 @@ html:not([data-images=illustrations-lime],[data-images^=rus-]) .name-rus{display
   [data-images^=rus-] .hero p{max-width:30rem}
   [data-images^=rus-] .subsidy{margin-top:3rem}
   [data-images^=rus-] .prod h3{font-size:2rem}
+}
+
+/* ------------------------------------------------------------------
+   Green 1 t/m 6: dezelfde opbouw en het logo overal in de originele groene kleuren,
+   dus altijd op een lichte ondergrond. Alleen de kleuren verschillen per versie.
+   ------------------------------------------------------------------ */
+[data-images^=illustrations-green]{
+  --black:#14231a; --text2:#50594f; --cta:#123f15; --cta-hover:#1c5620; --neon:#d3ebb4; --accent:#3a7a1a;
+  --sand:#f7f3ea; --chill:#eef5f5; --energy:#eff4e6; --light:#f8f9f5; --border:#dadfd3; --cream:#fff;
+  --bar:var(--sand); --bar-text:var(--black); --hero-cta:#fff; --hero-cta-text:#062f08; --hero-cta-hover:var(--sand); --foot:#0c2a0e;
+  --logo-main:#062f08; --logo-accent:#5cb50c;
+}
+[data-images^=illustrations-green] .topbar{background:var(--bar);color:var(--bar-text)}
+[data-images^=illustrations-green] .kicker{color:var(--accent)}
+[data-images^=illustrations-green] .serv a:hover{background:var(--sand)}
+[data-images^=illustrations-green] .nav{background:var(--cream);color:var(--black);border-bottom:1px solid var(--border)}
+[data-images^=illustrations-green] .hero{padding-top:5.625rem}
+[data-images^=illustrations-green] .hero::after{background:linear-gradient(180deg,rgba(12,34,30,.46),rgba(12,34,30,.38) 50%,rgba(12,34,30,.46))}
+[data-images^=illustrations-green] .hero .btn-cta{background:var(--hero-cta);color:var(--hero-cta-text)}
+[data-images^=illustrations-green] .hero .btn-cta:hover{background:var(--hero-cta-hover)}
+[data-images^=illustrations-green] .sol a::after{background:linear-gradient(180deg,transparent 25%,rgba(12,34,30,.86) 78%)}
+/* footer: bovenste deel licht voor het logo, daaronder donker voor de witte logo's van de groep */
+[data-images^=illustrations-green] footer{background:var(--foot);padding-top:0;position:relative;isolation:isolate;overflow:clip}
+[data-images^=illustrations-green] footer .top{position:relative;padding:4.5rem 0 4rem;border:0;color:var(--black)}
+[data-images^=illustrations-green] footer .top::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;background:var(--sand)}
+[data-images^=illustrations-green] footer .top h4{color:var(--text2)}
+[data-images^=illustrations-green] footer .top li a:hover{color:var(--accent)}
+[data-images^=illustrations-green] footer .social a{border-color:rgba(20,35,26,.35)}
+[data-images^=illustrations-green] footer .social a:hover{border-color:currentColor}
+
+/* Green 2: koraal */
+[data-images=illustrations-green-2]{
+  --cta:#c8421f; --cta-hover:#ad3717; --neon:#ffdccb; --accent:#bd3e1c; --sand:#fdf1ea; --energy:#fdf5e4; --border:#eadcd4;
+  --hero-cta:var(--cta); --hero-cta-text:#fff; --hero-cta-hover:var(--cta-hover);
+}
+/* Green 3: mint en salie */
+[data-images=illustrations-green-3]{
+  --cta:#2f6b45; --cta-hover:#255738; --neon:#cdebd6; --accent:#2f6b45; --sand:#eaf4ec; --chill:#f3f7ee; --energy:#e4f1e6; --light:#f5f9f5; --border:#d0dfd3; --foot:#17382a;
+}
+/* Green 4: helder hemelsblauw */
+[data-images=illustrations-green-4]{
+  --neon:#cfeaf5; --accent:#1d6a88; --sand:#ebf5f9; --chill:#f4f8ee; --energy:#e3f1f7; --light:#f5f9fb; --border:#cfdfe6; --bar:#062f08; --bar-text:#fff;
+}
+/* Green 5: meer groen, met warm crème en zonnig geel */
+[data-images=illustrations-green-5]{
+  --black:#10290f; --text2:#4b5943; --cta:#2f7d1a; --cta-hover:#266a14; --neon:#ffe28a; --accent:#2f7d1a;
+  --sand:#e6f3d3; --chill:#fdf6e3; --energy:#d6ecb9; --light:#fbf8ec; --border:#d3dfc0; --cream:#fffdf6; --bar:#14501a; --bar-text:#fff; --foot:#0f3d14;
+}
+[data-images=illustrations-green-5] .hero::after{background:linear-gradient(180deg,rgba(14,48,16,.44),rgba(14,48,16,.36) 50%,rgba(14,48,16,.44))}
+[data-images=illustrations-green-5] .sol a::after{background:linear-gradient(180deg,transparent 25%,rgba(14,48,16,.86) 78%)}
+[data-images=illustrations-green-5] .learn-cta{background:#14501a;color:#fff}
+[data-images=illustrations-green-5] .learn-cta p{color:#dcefc6}
+[data-images=illustrations-green-5] .learn-cta .btn-cta{background:#fff;color:#062f08}
+[data-images=illustrations-green-5] .learn-cta .btn-cta:hover{background:var(--sand)}
+[data-images=illustrations-green-5] .learn-cta .btn-ghost{border-color:rgba(255,255,255,.55)}
+[data-images=illustrations-green-5] .learn-cta .btn-ghost:hover{border-color:#fff}
+/* Green 6 en Motion: crème, perzik en donkerbruin van backedbyample.com, met het groen van het logo als contrast */
+:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]){
+  --black:#1e0d01; --text2:#5e4a3a; --cta:#5cb50c; --cta-hover:#6cc91a; --neon:#ff9a5c; --accent:#2c720a;
+  --sand:#fcdfb4; --chill:#ffecce; --energy:#fcdfb4; --light:#ffecce; --border:#e3c79c; --cream:#fff5e3; --bar:#062f08; --bar-text:#fffcf7;
+  --hero-cta:var(--cta); --hero-cta-text:#062f08; --hero-cta-hover:var(--cta-hover); --foot:#1e0d01;
+}
+:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) :is(body,.acc){background:#fff5e3}
+:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .btn-cta{color:#062f08}
+:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .hero::after{background:linear-gradient(180deg,rgba(30,13,1,.5),rgba(30,13,1,.4) 50%,rgba(30,13,1,.5))}
+:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .sol a::after{background:linear-gradient(180deg,transparent 25%,rgba(30,13,1,.86) 78%)}
+:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .learn-cta{background:#062f08;color:#fffcf7}
+:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .learn-cta p{color:#fcdfb4}
+:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .learn-cta .btn-ghost{border-color:rgba(255,252,247,.5)}
+:is([data-images=illustrations-green-6],[data-images=illustrations-green-motion]) .learn-cta .btn-ghost:hover{border-color:#fffcf7}
+
+/* Motion: kleuren van Green 6, met in de opening een huis dat zich opbouwt (HeroHouse.tsx) */
+html:not([data-images=illustrations-green-motion]) .hero-house{display:none}
+[data-images=illustrations-green-motion] .hero .poster{display:none!important}
+[data-images=illustrations-green-motion] .hero::after{content:none}
+[data-images=illustrations-green-motion] .hero{flex-direction:column;justify-content:flex-start;height:auto;max-height:none;min-height:0;background:radial-gradient(ellipse at 50% 32%,#155218,#062f08 62%);padding:5.625rem 0 8rem}
+[data-images=illustrations-green-motion] .hero-inner{padding-bottom:0;margin-top:-1rem}
+[data-images=illustrations-green-motion] .hero h1{font-size:clamp(3rem,5vw,4.5rem)}
+[data-images=illustrations-green-motion] .hero h1 br{display:none}
+[data-images=illustrations-green-motion] .hero h1 .hl{color:#8ed43f}
+[data-images=illustrations-green-motion] .hero p{font-size:1.25rem;margin:1rem 0 1.75rem}
+.hero-house{position:relative;width:100%;max-width:62rem;padding:0 1rem}
+.hero-house>svg{display:block;width:100%;height:clamp(20rem,50vh,30rem);overflow:visible;font-family:inherit}
+.hh-grid path{fill:none;stroke:#fcdfb4;stroke-opacity:.07;stroke-width:1.5}
+.hh-plan{fill:none;stroke:#8ed43f;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.hh-pipe{fill:none;stroke:#ff6821;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.hh-edge{fill:none;stroke:#fff5e3;stroke-width:2;stroke-linejoin:round}
+.hh-win{fill:#ffd070;stroke:#fff5e3;stroke-width:2.5;stroke-linejoin:round}
+.hh-draw{stroke-dasharray:1;animation:hh-draw 1.1s var(--at) ease-in-out both}
+.hh-pop{transform-box:fill-box;transform-origin:50% 100%;animation:hh-pop .5s var(--at) cubic-bezier(.3,1.5,.6,1) both}
+.hh-rise{animation:hh-rise .9s var(--at) ease-out both}
+.hh-drop{animation:hh-drop .8s var(--at) cubic-bezier(.3,1.3,.6,1) both}
+.hh-fade{animation:hh-fade .7s var(--at) ease-out both}
+.hh-fan{animation:hh-spin 1.2s 1.8s linear 5}
+@keyframes hh-draw{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes hh-pop{from{opacity:0;transform:scale(.4)}}
+@keyframes hh-rise{from{opacity:0;transform:translateY(40px)}}
+@keyframes hh-drop{from{opacity:0;transform:translateY(-70px)}}
+@keyframes hh-fade{from{opacity:0}}
+@keyframes hh-spin{to{transform:rotate(-360deg)}}
+.hero-house[data-state=paused] svg *{animation-play-state:paused}
+.hh-button{position:absolute;right:1.5rem;bottom:1.5rem;z-index:3;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,245,227,.5);border-radius:50%;background:#062f08;color:#fff5e3;cursor:pointer}
+.hh-button:hover{border-color:#fff5e3}
+.hh-button svg{width:20px;height:20px}
+@media(max-width:991px){
+  [data-images=illustrations-green-motion] .hero h1{font-size:min(3.5rem,13.2vw)}
+  [data-images=illustrations-green-motion] .hero h1 br{display:inline}
+  [data-images=illustrations-green-motion] .hero-inner{margin-top:0}
+}
+@media(max-width:640px){
+  .hero-house{padding:0}
+  .hero-house>svg{width:136%;margin-left:-18%;height:auto}
+  .hh-tag{display:none}
+  .hh-button{right:1rem;bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-house svg *{animation:none!important}
+  .hh-button{display:none}
 }

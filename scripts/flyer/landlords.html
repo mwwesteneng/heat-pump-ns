@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- Sjabloon voor de flyers voor verhuurders. scripts/flyers.mjs vult {{...}} in en maakt er PDF-bestanden van. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{name}}: for landlords, HMO owners and developers</title>
+<style>
+@font-face{font-family:Jakarta;src:url(plus-jakarta-sans.woff2);font-weight:200 800}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 11.5pt/1.45 Jakarta,sans-serif;color:#1e0d01;width:210mm}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:#fff5e3;break-after:page}
+.page:last-child{break-after:auto}
+h1,h2,h3{letter-spacing:-.03em;word-spacing:.06em;line-height:1.05;font-weight:700}
+.logo{display:block;width:68mm}
+.photo{position:absolute;inset:0 0 auto;width:100%;height:106mm;object-fit:cover;object-position:50% 60%}
+.dark{position:absolute;inset:100mm 0 45mm;background:#062f08;color:#fffcf7;border-radius:9mm 9mm 0 0;padding:12mm 13mm 0;overflow:hidden}
+.dark>*{position:relative}
+.dark::before,.dark::after{content:"";position:absolute;top:-5mm;bottom:-5mm;transform:skewX(-14deg)}
+.dark::before{right:-9mm;width:13mm;background:#5cb50c}
+.dark::after{right:7mm;width:2.5mm;background:#ff9a5c}
+.kicker{font-weight:600;font-size:12.5pt;color:#fcdfb4}
+h1{font-size:44pt;margin:3.5mm 0 5mm}
+h1 b{color:#8ed43f;font-weight:700}
+.lead{font-size:13pt;max-width:158mm;text-wrap:balance}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:5mm;width:166mm;margin-top:7mm}
+.cards div{background:#fcdfb4;color:#1e0d01;border-radius:5mm;padding:5mm 6mm 5.5mm;font-size:10.5pt}
+.cards strong{display:block;font-size:23pt;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.5mm;font-weight:700}
+.foot{position:absolute;inset:auto 0 0;height:45mm;display:flex;align-items:center;justify-content:space-between;padding:0 13mm}
+.foot .contact{font-size:13pt;font-weight:600;line-height:1.6;min-width:62mm}
+.two{padding:14mm 13mm 0}
+h2{font-size:30pt}
+table{width:100%;border-collapse:separate;border-spacing:0 2.6mm;margin-top:4mm;font-size:10.5pt;line-height:1.4}
+td,th{background:#ffecce;padding:4mm 5mm;vertical-align:top;text-align:left}
+th{border-radius:4mm 0 0 4mm;width:52mm;font-size:12pt;font-weight:700;line-height:1.25}
+td:last-child{border-radius:0 4mm 4mm 0;width:64mm}
+td strong{display:block;font-size:11.5pt;color:#2c720a;font-weight:700}
+.band{background:#5cb50c;color:#062f08;font-weight:700;font-size:13pt;line-height:1.35;border-radius:5mm;padding:5mm 6mm;margin:4mm 0 9mm}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin-top:6mm;list-style:none}
+.steps li{display:grid;grid-template-columns:10mm 1fr;gap:4mm}
+.steps i{font-style:normal;width:10mm;height:10mm;border-radius:50%;background:#062f08;color:#fff5e3;display:grid;place-items:center;font-weight:700}
+.steps h3{font-size:13.5pt;letter-spacing:-.02em;margin:1.2mm 0 1mm}
+.end{position:absolute;inset:auto 0 0;height:47mm;background:#fcdfb4;display:flex;align-items:center;gap:12mm;padding:0 13mm}
+.end .logo{width:62mm;flex:none}
+.end p{font-size:8.2pt;line-height:1.45}
+.end .contact{font-size:13pt;font-weight:700;margin-bottom:1.5mm}
+</style></head><body>
+<section class="page">
+<img class="photo" src="heat-pump.jpg" alt="Heat pump beside a brick wall">
+<div class="dark">
+<p class="kicker">For landlords, HMO owners and developers</p>
+<h1>Rented homes<br>need <b>EPC C</b> by<br>October 2030.</h1>
+<p class="lead">The new standard looks at insulation first, then heating or smart tech. A heat pump ticks the heating box, and there are grants to help pay for it now.</p>
+<div class="cards">
+<div><strong>£7,500</strong>off per eligible property. £9,000 if off the gas grid on oil or LPG, until 31 March 2027.</div>
+<div><strong>Or fully funded</strong>for a first rental with eligible tenants, through the council-run Warm Homes: Local Grant.</div>
+</div></div>
+<div class="foot">{{logo}}<p class="contact">WhatsApp {{whatsapp}}<br>{{email}}<br>{{website}}</p></div>
+</section>
+<section class="page"><div class="two">
+<h2>Which grant fits your property?</h2>
+<table>
+<tr><th>Rental or HMO with a gas, oil or LPG boiler</th><td><strong>Boiler Upgrade Scheme</strong>£7,500 or £9,000 off, per eligible property</td><td>You own it and it replaces the old heating. No tenant income test.</td></tr>
+<tr><th>Rental with low-income tenants, EPC D to G</th><td><strong>Warm Homes: Local Grant</strong>First home fully funded, then you pay at least 50%</td><td>The council checks the tenants and decides the work. No rent rise because of it.</td></tr>
+<tr><th>Refurb to let or sell</th><td><strong>Boiler Upgrade Scheme</strong>If you own it and it still has its old heating</td><td>Talk to us before you strip out. We need evidence of the old system.</td></tr>
+<tr><th>New build development</th><td><strong>No grant</strong>Developer new builds don't qualify</td><td>We design and price the whole site, plot by plot.</td></tr>
+</table>
+<p class="band">One heat pump, one grant. The two schemes can't be combined on the same install, so we work out the better one for each address.</p>
+<h2>Send us your list. We sort the rest.</h2>
+<ol class="steps">
+<li><i>1</i><div><h3>Addresses and EPCs</h3>Send what you have. We flag the grant route for each one.</div></li>
+<li><i>2</i><div><h3>Survey and design</h3>Room-by-room heat loss, sized for how an HMO uses hot water.</div></li>
+<li><i>3</i><div><h3>One portfolio price</h3>Each property priced separately, with its grant shown.</div></li>
+<li><i>4</i><div><h3>Fitted around tenants</h3>Agreed dates and access, or slotted into your build programme.</div></li>
+</ol></div>
+<div class="end">{{logo}}<div><p class="contact">WhatsApp {{whatsapp}}, {{email}}</p><p>{{draft}}England only for Warm Homes: Local Grant. Grants depend on eligibility, funding and scheme rules at the time you apply. EPC C is required from 1 October 2030 unless an exemption applies. Certified installations through {{mcs}}.</p></div></div>
+</section></body></html>

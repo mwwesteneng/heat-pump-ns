@@ -20,6 +20,30 @@ const LIGHT = {
 const SKY = "#53c3c4", SKY2 = "#7fd6d0", CREAM = "#fff3d6";
 let SUN = "#ffbf40", CAP = ["#ccf822", "#a9cf14"];
 
+// Green 1: fris daglicht met koele schaduwen, lichte baksteen, zonnig geel textiel en helder groene planten.
+const GREEN = {
+  sun: "#ffe08a", cap: ["#5cb50c", "#469108"],
+  shade: {
+    brick: "#94655c", brickAlt: "#a07168", mortar: "#7a5049", wall: "#7f9a98", wallAlt: "#738e8c", floor: "#8f8d80", floorLine: "#737265",
+    pave: "#a3aba4", paveLine: "#848d87", frame: "#d5e0db", glass: "#5f8a96", glassAlt: "#719ca7", leaf: ["#2c6337", "#387544", "#24552f", "#458550"],
+    grass: "#4f8a4c", grassAlt: "#447b42", unit: "#d3dedb", unitSide: "#a5b6b3", grille: "#23383a", ring: "#809a98", soft: "#c79f3c", softAlt: "#b38d2e",
+    soft2: "#a5b8b4", soft2Alt: "#8fa4a0", wood: "#8a6650", pot: "#9fb4b2", cream: "#d5e0db", roof: "#5f5a63", roofLine: "#45414a", door: "#1d4a26", metal: "#a9bab7",
+  },
+  light: {
+    brick: "#e79a7c", brickAlt: "#efab90", mortar: "#cb7d60", wall: "#fbf8ef", wallAlt: "#f0ecdf", floor: "#f0dfc0", floorLine: "#d4c09b",
+    pave: "#f4f0e4", paveLine: "#d3cdbb", frame: "#ffffff", glass: "#cdeaf2", glassAlt: "#e8f7fa", leaf: ["#76bb45", "#559c35", "#a2d466", "#3f8233"],
+    grass: "#a3d268", grassAlt: "#8abd50", unit: "#ffffff", unitSide: "#e3e9e6", grille: "#2b4244", ring: "#9db0ae", soft: "#ffd45c", softAlt: "#f2c343",
+    soft2: "#f2f4ee", soft2Alt: "#d9dfd6", wood: "#c4966c", pot: "#ffffff", cream: "#fffdf6", roof: "#98716c", roofLine: "#74524e", door: "#2f7330", metal: "#eef3f1",
+  },
+  swap: {
+    "#0c2f33": "#17302c", "#53c3c4": "#b5e0ec", "#7fd6d0": "#d8eff4", "#fff3d6": "#fffdf6", "#f3f5e6": "#ffffff", "#ffd98a": "#ffeeb8", "#ccf822": "#7cc242", "#ff9a28": "#ffd45c", "#ff8a2b": "#ffd45c",
+    "#ffd25a": "#ffe08a", "#e2521c": "#e2694a", "#e8743a": "#e2937a", "#d9582a": "#dd8a6e", "#3f8f63": "#7ab866", "#2f7d63": "#62a558", "#0f4f5a": "#2d5570", "#45a9b0": "#8dc3cf", "#3c9896": "#8fa6a4", "#2b8f94": "#6f9aa0",
+    "#1d7f86": "#547f88", "#14585d": "#3d6068", "#d8ebe4": "#f2f7f5", "#b9dcd6": "#d4e4e6", "#8ec3be": "#adc7ca",
+    "#e9f3ea": "#f8fbfa", "#c4e0da": "#dde9ea", "#fff6e2": "#ffffff", "#a4cfc9": "#bcd3d5",
+  },
+};
+const vary = (base, t) => ({ ...base, ...t, shade: { ...base.shade, ...t.shade }, light: { ...base.light, ...t.light }, swap: { ...base.swap, ...t.swap } });
+
 // Kleurversies: map in public/images -> aanpassingen op de kleuren hierboven.
 // swap vervangt vaste kleuren in de scènes zelf (lijnen, lucht, sneeuw, bloemen).
 const THEMES = {
@@ -29,6 +53,35 @@ const THEMES = {
     shade: { soft: "#86a51c", softAlt: "#6d8a17", leaf: ["#123f38", "#1a5145", "#0e3631", "#2b6d4c"], wood: "#6f4a30" },
     light: { soft: "#ccf822", softAlt: "#aedb12", glass: "#d9fb55", glassAlt: "#ecffa0", leaf: ["#b9e61c", "#86c02b", "#d6f94a", "#5da042"], grass: "#b4e01e", grassAlt: "#8fbd1a",
       floor: "#ecdcae", floorLine: "#c9b57f", pave: "#f1e5bf", paveLine: "#cdbd8c", wood: "#b9743c" },
+  },
+  "illustrations-green": GREEN,
+  // Green 2: koraal textiel. Green 3: mint. Green 4: hemelsblauw. Green 5: meer groen, met warm crème en geel.
+  "illustrations-green-2": vary(GREEN, {
+    shade: { wall: "#9a8f98", wallAlt: "#8d828b", soft: "#b85a45", softAlt: "#a34c39", brick: "#a08674", brickAlt: "#ab927f", mortar: "#857061" },
+    light: { wall: "#fff5ee", wallAlt: "#f8e8de", soft: "#ff8a6b", softAlt: "#f27656", brick: "#f3cfae", brickAlt: "#f7dabf", mortar: "#d8ae8a", roof: "#c97562", roofLine: "#a05646" },
+    swap: { "#ff9a28": "#ff8a6b", "#ff8a2b": "#ff8a6b", "#d9582a": "#f0b89a", "#e8743a": "#d8846c" },
+  }),
+  "illustrations-green-3": vary(GREEN, {
+    shade: { wall: "#6f9484", wallAlt: "#648878", soft: "#5a9a7c", softAlt: "#4c896c" },
+    light: { wall: "#f1f8ef", wallAlt: "#e2eee0", soft: "#9fd8b8", softAlt: "#87c8a4", door: "#2f6b45" },
+    swap: { "#ff9a28": "#9fd8b8", "#ff8a2b": "#9fd8b8" },
+  }),
+  "illustrations-green-4": vary(GREEN, {
+    shade: { wall: "#7295a8", wallAlt: "#66899c", soft: "#4a8aa8", softAlt: "#3d7a97" },
+    light: { wall: "#f5fafc", wallAlt: "#e5f0f5", soft: "#8fcde6", softAlt: "#74badb", floor: "#f2e6cf", door: "#2c6f8c" },
+    swap: { "#ff9a28": "#8fcde6", "#ff8a2b": "#8fcde6" },
+  }),
+  "illustrations-green-5": vary(GREEN, {
+    shade: { wall: "#4f8a4a", wallAlt: "#457d41", soft: "#3f8a22", softAlt: "#35781b", floor: "#a08a62", floorLine: "#82704d", brick: "#a5705a", brickAlt: "#b07c66", mortar: "#88594a", roof: "#6d5348", roofLine: "#503b32", pot: "#c79f3c", door: "#1c5a1e" },
+    light: { wall: "#fdf5dc", wallAlt: "#f5eac8", soft: "#7cc242", softAlt: "#69ae32", floor: "#f3d9a4", floorLine: "#d6b87c", brick: "#efa680", brickAlt: "#f5b896", mortar: "#d38862", roof: "#b87860", roofLine: "#8f5743", pot: "#ffd45c", door: "#2f7d1a", cream: "#fff9e6" },
+    swap: { "#ff9a28": "#ffd45c", "#ff8a2b": "#ffd45c", "#d9582a": "#e8946e", "#0f4f5a": "#24583a", "#45a9b0": "#8ec98a" },
+  }),
+  // Green 6: petrol en oranje zoals bij Ample (de basiskleuren), met groen textiel, deuren en planten.
+  "illustrations-green-6": {
+    cap: ["#5cb50c", "#469108"],
+    shade: { soft: "#3f8a22", softAlt: "#35781b", door: "#0f4d15", leaf: ["#123f38", "#1c5a35", "#0e3631", "#2b6d38"] },
+    light: { soft: "#7cc242", softAlt: "#69ae32", door: "#2f7d1a", leaf: ["#8cc93f", "#5fa52c", "#b9c93e", "#4a8a2c"], grass: "#9cc441", grassAlt: "#82ab30" },
+    swap: { "#ccf822": "#7cc242" },
   },
   // RUS Blue: navy, staal en cyaan uit het brandbook.
   "illustrations-blue": {

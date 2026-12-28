@@ -98,7 +98,7 @@ export function NavMenu() {
           {otherLinks}
           <li><Link href="/contact" onClick={close}>Contact</Link></li>
         </ul>
-        <Link className="btn btn-cta" href="/contact" onClick={close}>Book a consultation</Link>
+        <Link className="btn btn-cta" href="/quote" onClick={close}>Get a quick estimate</Link>
       </div>
     </div>
   );
