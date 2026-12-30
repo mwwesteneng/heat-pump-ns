@@ -603,3 +603,68 @@ html:not([data-images=illustrations-green-motion]) .scene-1,html:not([data-image
   .hero-house svg *{animation:none!important}
   .hh-button{display:none}
 }
+
+/* subsidiecheck (/grant-check) */
+.page.narrow{max-width:52rem}
+.check-card{background:var(--sand);border-radius:var(--r-l);padding:3rem;scroll-margin:1rem}
+.check-card h2{font-size:2.125rem;margin:.5rem 0 .75rem;outline:none}
+.check-card>p{color:var(--text2);max-width:40rem}
+.check-card .kicker{color:var(--accent,var(--cta))}
+.check-bar{height:.375rem;border-radius:999px;background:rgba(30,13,1,.12);margin-bottom:2rem;overflow:hidden}
+.check-bar span{display:block;height:100%;border-radius:inherit;background:var(--cta);transition:width .3s}
+.check-options{display:grid;gap:.75rem;margin-top:1.75rem}
+.check-options button{font:inherit;font-weight:600;font-size:1.0625rem;text-align:left;color:var(--black);background:#fff;border:2px solid transparent;border-radius:var(--r-s);padding:1.1rem 1.35rem;cursor:pointer;transition:border-color .15s}
+.check-options button:hover,.check-options button[aria-pressed=true]{border-color:var(--cta)}
+:is(.check-options button,.text-link,.check-answers summary):focus-visible{outline:3px solid var(--black);outline-offset:2px}
+.check-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:1.75rem}
+.check-foot small{color:var(--text2);margin-left:auto}
+.text-link{border:0;background:none;font:inherit;font-weight:600;color:var(--black);text-decoration:underline;text-underline-offset:.2em;padding:.6rem 0;cursor:pointer}
+.check-card .check-amount{color:var(--black);font-size:1.125rem;font-weight:600;margin:1.25rem 0 1rem}
+.check-amount strong{display:block;font-size:3.75rem;line-height:1.1;letter-spacing:-.04em;color:var(--accent,var(--cta))}
+.check-reasons{list-style:none;display:grid;gap:.75rem;margin:1.25rem 0}
+.check-reasons li{background:#fff;border-radius:var(--r-s);padding:1.1rem 1.35rem}
+.check-card .btns{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.75rem 0}
+.check-card .btn-ghost,.survey-top .btn-ghost{border:1px solid currentColor;color:inherit}
+.check-card .cform{background:#fff;grid-template-columns:minmax(0,1fr);padding:2rem;margin-bottom:1.75rem}
+.check-card .cform .btn-cta{min-width:min(17rem,100%)}
+.check-card .check-note{font-size:.875rem}
+.check-note a,.survey-list li>a{text-decoration:underline;text-underline-offset:.2em}
+.check-answers{margin-top:1.25rem}
+.check-answers summary{font-weight:600;cursor:pointer;padding:.5rem 0}
+.check-answers dl{display:grid;gap:.75rem;margin-top:.5rem}
+.check-answers dt{color:var(--text2);font-size:.875rem}
+.check-answers dd{font-weight:600}
+
+/* voorbereiding op het huisbezoek (/survey-guide) */
+.survey-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.survey-list{list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem}
+.survey-list li{grid-column:span 3}
+.survey-list li:nth-child(n+5){grid-column:span 4}
+.survey-list li{position:relative;background:var(--sand);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column}
+.survey-list label{display:flex;flex-direction:column;flex:1;cursor:pointer}
+.survey-list img{display:block;width:100%;height:auto}
+.survey-text{display:grid;gap:.4rem;padding:1.5rem 1.5rem 0;align-content:start}
+.survey-text small{color:var(--accent,var(--cta));font-weight:600}
+.survey-text strong{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+.survey-text>span{color:var(--text2)}
+.survey-tick{display:flex;align-items:center;gap:.6rem;font-weight:600;padding:1.25rem 1.5rem 1.5rem;margin-top:auto}
+.survey-tick input{width:1.4rem;height:1.4rem;accent-color:var(--accent,var(--cta))}
+.survey-list li>a{position:absolute;right:1.5rem;bottom:1.5rem;font-weight:600}
+.survey-notes{margin-top:5rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem}
+.survey-notes h2{font-size:1.75rem;margin-bottom:.75rem}
+.survey-notes p{color:var(--text2)}
+@media(max-width:991px){
+  .survey-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .survey-list li:nth-child(n){grid-column:auto}
+  .survey .learn-cta .btn-cta{min-width:min(17rem,100%)}
+}
+@media(max-width:640px){
+  .check-card{padding:1.75rem 1.25rem}
+  .check-card .cform{padding:1.5rem 1.25rem}
+  .check-card h2{font-size:1.625rem}
+  .check-amount strong{font-size:2.75rem}
+  .check-card .btns .btn{width:100%;min-width:0}
+  .check-foot small{margin-left:0}
+  .survey-list,.survey-notes{grid-template-columns:minmax(0,1fr)}
+  .survey-top .btn{width:100%}
+}

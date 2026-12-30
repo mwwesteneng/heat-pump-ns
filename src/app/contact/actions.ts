@@ -16,7 +16,7 @@ export type ContactState = {
   values?: ContactValues;
 };
 
-const SUBJECTS = ["Consultation", "Quote", "Existing installation", "Other"];
+const SUBJECTS = ["Consultation", "Quote", "Existing installation", "Grant check", "Other"];
 
 function field(formData: FormData, key: string, max: number) {
   return String(formData.get(key) ?? "").trim().slice(0, max);

@@ -1,11 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import { submitContact, type ContactState } from "./actions";
 
 const initialState: ContactState = { status: "idle" };
 
-export function ContactForm() {
+/** subject en message vullen het formulier alvast in, bijvoorbeeld vanuit de subsidiecheck. */
+export function ContactForm({ subject = "", message }: { subject?: string; message?: string }) {
+  const id = useId();
   const [state, formAction, pending] = useActionState(submitContact, initialState);
   const v = state.values;
   const e = state.errors ?? {};
@@ -28,52 +30,53 @@ export function ContactForm() {
 
       <div className="row">
         <div className="field">
-          <label htmlFor="name">Name *</label>
-          <input id="name" name="name" autoComplete="name" required defaultValue={v?.name} aria-invalid={!!e.name} />
+          <label htmlFor={`${id}-name`}>Name *</label>
+          <input id={`${id}-name`} name="name" autoComplete="name" required defaultValue={v?.name} aria-invalid={!!e.name} />
           {e.name && <span className="err">{e.name}</span>}
         </div>
         <div className="field">
-          <label htmlFor="email">Email address *</label>
-          <input id="email" name="email" type="email" autoComplete="email" required defaultValue={v?.email} aria-invalid={!!e.email} />
+          <label htmlFor={`${id}-email`}>Email address *</label>
+          <input id={`${id}-email`} name="email" type="email" autoComplete="email" required defaultValue={v?.email} aria-invalid={!!e.email} />
           {e.email && <span className="err">{e.email}</span>}
         </div>
       </div>
 
       <div className="row">
         <div className="field">
-          <label htmlFor="phone">Phone number</label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" defaultValue={v?.phone} aria-invalid={!!e.phone} />
+          <label htmlFor={`${id}-phone`}>Phone number</label>
+          <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" defaultValue={v?.phone} aria-invalid={!!e.phone} />
           {e.phone && <span className="err">{e.phone}</span>}
         </div>
         <div className="field">
-          <label htmlFor="postcode">Postal code</label>
-          <input id="postcode" name="postcode" autoComplete="postal-code" defaultValue={v?.postcode} aria-invalid={!!e.postcode} />
+          <label htmlFor={`${id}-postcode`}>Postal code</label>
+          <input id={`${id}-postcode`} name="postcode" autoComplete="postal-code" defaultValue={v?.postcode} aria-invalid={!!e.postcode} />
           {e.postcode && <span className="err">{e.postcode}</span>}
         </div>
       </div>
 
       <div className="field">
-        <label htmlFor="subject">Subject *</label>
-        <select id="subject" name="subject" required defaultValue={v?.subject ?? ""} aria-invalid={!!e.subject}>
+        <label htmlFor={`${id}-subject`}>Subject *</label>
+        <select id={`${id}-subject`} name="subject" required defaultValue={v?.subject ?? subject} aria-invalid={!!e.subject}>
           <option value="" disabled>Choose a subject</option>
           <option>Consultation</option>
           <option>Quote</option>
           <option>Existing installation</option>
+          <option>Grant check</option>
           <option>Other</option>
         </select>
         {e.subject && <span className="err">{e.subject}</span>}
       </div>
 
       <div className="field">
-        <label htmlFor="message">Message *</label>
-        <textarea id="message" name="message" required defaultValue={v?.message} aria-invalid={!!e.message} />
+        <label htmlFor={`${id}-message`}>Message *</label>
+        <textarea id={`${id}-message`} name="message" required defaultValue={v?.message ?? message} aria-invalid={!!e.message} />
         {e.message && <span className="err">{e.message}</span>}
       </div>
 
       {/* Honeypot tegen spambots: verborgen voor mensen */}
       <div className="hp" aria-hidden="true">
-        <label htmlFor="website">Leave this field empty</label>
-        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={`${id}-website`}>Leave this field empty</label>
+        <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
       <label className="check">

@@ -7,7 +7,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
   return (
     <>
       <div className="topbar">
-        <Link href="/contact">
+        <Link href="/grant-check">
           Get £7,500 off a heat pump with the Boiler Upgrade Scheme
           <Arrow />
         </Link>

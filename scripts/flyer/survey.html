@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Sjabloon voor de afvinklijst voor het huisbezoek. scripts/flyers.mjs vult {{...}} in. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{name}}: get ready for your survey</title>
+<style>
+@font-face{font-family:Jakarta;src:url(plus-jakarta-sans.woff2);font-weight:200 800}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 10.5pt/1.4 Jakarta,sans-serif;color:#1e0d01;width:210mm;height:297mm;overflow:hidden;background:#fff5e3;display:flex;flex-direction:column}
+header{background:#062f08;color:#fffcf7;padding:12mm 13mm 9mm}
+h1,h2{letter-spacing:-.03em;line-height:1.1;font-weight:700}
+h1{font-size:31pt}h1 b{color:#8ed43f}
+header p{font-size:12.5pt;margin-top:3mm;max-width:165mm}
+ul{list-style:none;padding:6mm 13mm 0;display:grid;gap:3mm}
+li{display:grid;grid-template-columns:34mm 1fr 9mm;gap:6mm;align-items:center;background:#ffecce;border-radius:4mm;overflow:hidden;padding-right:6mm}
+li img{display:block;width:34mm;height:23.4mm}
+li h2{font-size:13pt;margin-bottom:1mm}
+li i{width:8mm;height:8mm;border:.6mm solid #2c720a;border-radius:2mm;background:#fff}
+.note{margin:5mm 13mm 0;background:#fcdfb4;border-radius:4mm;padding:4mm 6mm}
+footer{margin-top:auto;padding:0 13mm 9mm;display:flex;align-items:center;gap:10mm}
+.logo{width:52mm;flex:none}
+footer p{font-size:9.5pt}
+</style></head><body>
+<header><h1>Get ready for your <b>survey</b></h1><p>Five sets of photos and two papers help us prepare, so we don’t need to visit twice.</p></header>
+<ul>{{items}}</ul>
+<p class="note"><strong>No need to work out your heat loss.</strong> We do that properly, room by room, during the survey.</p>
+<footer>{{logo}}<p>Keep everything together on your phone. When we plan your survey, we’ll tell you where to send it.</p></footer>
+</body></html>

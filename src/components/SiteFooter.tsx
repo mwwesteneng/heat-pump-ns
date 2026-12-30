@@ -7,7 +7,7 @@ import { SocialLinks } from "./SocialLinks";
 const columns = [
   { title: "Products", links: productPages.map((p) => ({ title: p.title, href: p.href })) },
   { title: "Business", links: [{ title: "For business", href: "#" }, { title: "Become an installation partner", href: "#" }] },
-  { title: "Help", links: [{ title: "Learn", href: "/learn" }, { title: "Contact", href: "/contact" }] },
+  { title: "Help", links: [{ title: "Learn", href: "/learn" }, { title: "Can I get the grant?", href: "/grant-check" }, { title: "Get ready for your survey", href: "/survey-guide" }, { title: "Contact", href: "/contact" }] },
 ];
 
 export function SiteFooter() {

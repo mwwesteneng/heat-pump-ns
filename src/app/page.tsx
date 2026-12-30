@@ -31,7 +31,7 @@ export default function Home() {
             </Swap>
           </p>
           <div className="btns">
-            <Link className="btn btn-cta" href="/contact">Check your grant options</Link>
+            <Link className="btn btn-cta" href="/grant-check">Check your grant options</Link>
             <a className="btn btn-ghost-light" href="#oplossingen">Explore our solutions</a>
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function Home() {
               2027. Your MCS certified installer applies for you and takes the grant off your quote. Eligibility criteria
               apply. Hybrid systems are not eligible.
             </p>
-            <Link className="btn btn-cta" href="/quote">Get a quick estimate</Link>
+            <Link className="btn btn-cta" href="/grant-check">Can I get the grant?</Link>
           </div>
           <div className="img"><SiteImage src={grantImage} alt="Row of terraced houses" /></div>
         </div>

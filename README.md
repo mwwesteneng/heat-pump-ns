@@ -54,6 +54,7 @@ De knoppen in de footer staan in `src/content/social.ts`. Vul daar de adressen v
 
 Elke branchpagina heeft een downloadknop voor de flyer van dat gebied, de homepage voor de algemene (`src/components/FlyerCard.tsx`).
 `node scripts/flyers.mjs` maakt ze allemaal opnieuw uit `scripts/flyer/landlords.html`. Doe dat ook na het toevoegen van een branch.
+De afvinklijst voor het huisbezoek komt uit `scripts/flyer/survey.html` en `src/content/survey.ts`; alleen die opnieuw maken: `node scripts/flyers.mjs survey`.
 Vul vóór publicatie de contactgegevens bovenin `scripts/flyers.mjs` in; het woord "Draft" verdwijnt dan vanzelf.
 
 ## Rekenhulp
@@ -70,3 +71,9 @@ Zonder die waarden worden aanvragen lokaal alleen in de terminal getoond.
 Vercel zet elke push naar `main` live op https://heat-pump-ns.vercel.app.
 Stel daar `RESEND_API_KEY`, `CONTACT_TO` en eventueel `CONTACT_FROM` in; zonder die waarden geeft het
 contactformulier live een foutmelding.
+
+## Subsidiecheck en huisbezoek
+
+- `/grant-check`: vragen, regels en teksten staan in `src/content/grantCheck.ts`. Kijk de regels na als de Boiler Upgrade Scheme verandert. Het hogere bedrag voor olie en LPG stopt vanzelf na 31 maart 2027.
+- `/survey-guide`: de afvinklijst staat in `src/content/survey.ts`, de tekeningen in `public/images/survey`.
+- De knop "Send us your answers" in de uitslag verschijnt pas als `RESEND_API_KEY` en `CONTACT_TO` in Vercel staan (en de site daarna opnieuw is gepubliceerd).
