@@ -668,3 +668,18 @@ html:not([data-images=illustrations-green-motion]) .scene-1,html:not([data-image
   .survey-list,.survey-notes{grid-template-columns:minmax(0,1fr)}
   .survey-top .btn{width:100%}
 }
+
+/* Startknop van de subsidiecheck: groter en in een eigen kleur, zodat hij als eerste opvalt */
+.btn.btn-start{height:auto;min-height:4.75rem;padding:.8rem 1.75rem .8rem 2rem;gap:1.25rem;font-size:1.3125rem;font-weight:700;line-height:1.25;white-space:normal;text-align:left;justify-content:space-between;min-width:min(21rem,100%)}
+.btn-start small{display:block;font-size:.875rem;font-weight:500;margin-top:.15rem}
+.btn-start svg{flex:none;width:1.5rem;height:1.5rem;transition:transform .2s}
+.btn-start:hover svg{transform:translateX(.25rem)}
+.btn-start:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hero .btns:has(.btn-start){align-items:center}
+[data-images^=illustrations-green-motion] .hero .btn-start{background:#ff9a5c;color:#1e0d01;box-shadow:0 .5rem 2rem rgba(255,154,92,.28)}
+[data-images^=illustrations-green-motion] .hero .btn-start:hover{background:#ffb081}
+[data-images^=illustrations-green-motion] .hero .btn-start:focus-visible{outline-color:#fff5e3}
+[data-images^=illustrations-green-motion] .subsidy .btn-start{background:#062f08;color:#fffcf7}
+[data-images^=illustrations-green-motion] .subsidy .btn-start:hover{background:#155218}
+@media(prefers-reduced-motion:reduce){.btn-start svg{transition:none}}
+@media(max-width:400px){.btn.btn-start{min-width:0;width:100%;max-width:21rem;padding-left:1.35rem;padding-right:1.1rem;gap:.75rem;font-size:1.1875rem}.hero .btns:has(.btn-start){width:100%}}
